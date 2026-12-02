@@ -1,7 +1,7 @@
 {
   "version": "1.2.2",
-  "status": "release_candidate",
-  "ios_device_validation": "pending",
+  "status": "release",
+  "ios_device_validation": "passed",
   "toolchain": {
     "shortcuts_playground": "1.2.1",
     "validator_target_macos": "27",

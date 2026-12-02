@@ -53,3 +53,25 @@
 - **禁止提交个人数据**。示例和测试使用合成数据。真实健康记录、个人账户信息、API 密钥及运行时账本 `records/*.json` 不得入库。
 - **修改限于本仓库**。工具的全局配置由本机使用者管理。
 - **保留开源归属与许可声明**：维护 `LICENSE` 与文档中对参考项目的归属说明，不引入许可证不兼容的代码。
+
+---
+
+## 5. 私人开发仓库向独立公开仓库的安全同步与发布流程（强制）
+
+为避免个人历史提交、饮食账本、实验分支或本机信息泄露至开源社区，所有面向 GitHub 的正式发版必须严格遵循以下隔离同步规程：
+
+1. **物理与历史彻底隔离**：
+   - 私人开发仓库仅作日常开发与保留完整迭代历史之用，**严禁将私人仓库直接推送或挂载至公开 GitHub remote**。
+   - 公开仓库只维护面向外部发布的干净提交历史与版本标签，不得同步私人实验分支、本地账本或归档备份目录。
+2. **基于白名单的文件快照同步**：
+   - 发版前，在独立公开仓库检出中仅从已验收的私人稳定快照按**允许清单**同步代码、XML、签名 `.shortcut`、测试、协议与文档；
+   - 禁止覆盖或携带 `.gitignore` 之外的缓存、临时文件、本地目录备份或任何测试账本。
+3. **发版前四项强制门禁**：
+   - **构建与包一致校验**：确认 `source/build_shortcut.py` 重新生成的 XML 与库内 `source/AI饮食记录.xml` 语义完全一致；用 `aea` / `aa` 解包签名 `.shortcut`，确认包内 `Shortcut.wflow` 动作与参数与 XML 100% 一致，且记录进 `release-manifest.json` 的 SHA-256 无误。
+   - **全量自动化与静态校验**：设置 `SHORTCUTS_PLAYGROUND_VALIDATOR` 运行全套测试（`python3 -m unittest discover -s tests -p "test_*.py" -v`），确认 100% 通过。
+   - **隐私与身份复扫**：扫描全仓文本、示例 JSON、URL、Base64 与证书元数据，确认无真实饮食记录、本机绝对路径或个人邮箱；提交及附注标签仅使用项目标识或已核实的 GitHub 官方匿名邮箱，不修改本机全局 Git 配置。
+   - **真机验收门禁**：仅在用户在真实 iPhone 完成对应版本的预览、写入与去重回归验收后，方可将 `release-manifest.json` 设为 `"status": "release"` 与 `"ios_device_validation": "passed"`。
+4. **线上发布与产出回检**：
+   - 更新 `README.md`、`CHANGELOG.md`、`KNOWN_LIMITATIONS_AND_CHECKLIST.md` 后创建定稿 commit 与附注标签 `vX.Y.Z`；
+   - 推送 `main` 与 `vX.Y.Z` 至公开 GitHub 仓库并创建对应 Release，附上经核验的 `.shortcut` 安装包（不再重构建或重签）；
+   - 从线上 Release 下载直链重新下载安装包，本地校验其 SHA-256 与 `release-manifest.json` 完全一致后方可视为发布完成。
