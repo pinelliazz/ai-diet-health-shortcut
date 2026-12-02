@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "dry_run": true,
+  "records": [
+    {
+      "id": "20261201-supper-01",
+      "datetime": "2026-12-01",
+      "meal": "夜宵",
+      "food": "清蒸鸡胸肉片（合成样例）",
+      "calories": 220,
+      "protein": 32,
+      "carbs": 4,
+      "fat": 8
+    }
+  ]
+}

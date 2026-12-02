@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "dry_run": true,
+  "debug_timing": true,
+  "records": [
+    {
+      "id": "20261201-lunch-01",
+      "datetime": "2026-12-01",
+      "calories": 650,
+      "protein": 35,
+      "carbs": 80,
+      "fat": 20
+    }
+  ]
+}

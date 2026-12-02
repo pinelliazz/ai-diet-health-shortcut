@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "dry_run": true,
+  "records": [
+    {
+      "id": "20261201-dinner-99",
+      "datetime": "2026-12-01T19:00:00+08:00",
+      "meal": "晚餐",
+      "food": "异常超大热量测试（合成样例）",
+      "calories": 25000,
+      "protein": -10,
+      "carbs": 100,
+      "fat": 40
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "20261201-lunch-recover",
+  "fingerprint": "2026-12-01T12:40:00+08:00|午餐|旧名|720.0|34|82|26",
+  "datetime": "2026-12-01T12:40:00+08:00",
+  "meal": "午餐",
+  "food": "旧名",
+  "status": "in_progress",
+  "calories_state": "done",
+  "protein_state": "pending",
+  "carbs_state": "not_started",
+  "fat_state": "not_started"
+}

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "dry_run": true,
+  "records": [
+    {
+      "id": "20261201-lunch-recover",
+      "datetime": "2026-12-01T12:40:00+08:00",
+      "meal": "午餐",
+      "food": "杂粮饭配炖牛肉（合成样例）",
+      "calories": 720,
+      "protein": 34,
+      "carbs": 82,
+      "fat": 26
+    }
+  ]
+}

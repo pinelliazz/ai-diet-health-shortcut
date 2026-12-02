@@ -1,0 +1,17 @@
+{
+  "version": "1.2.2",
+  "status": "release_candidate",
+  "ios_device_validation": "pending",
+  "toolchain": {
+    "shortcuts_playground": "1.2.1",
+    "validator_target_macos": "27",
+    "validator_target_platform": "ios",
+    "signer": "macOS shortcuts sign",
+    "signing_mode": "anyone"
+  },
+  "artifacts": {
+    "source/build_shortcut.py": "75563a82cbf6922c2be35d5c8997e0e5a1f41d059a7852cd344eb412415ca5f0",
+    "source/AI饮食记录.xml": "e47e53bb76bd6fcc1043b748f8b4f0c5e5ea98302dd1593b6410f270580a4f4c",
+    "AI饮食记录.shortcut": "9d189e91c4e24437ea05a60c144e1963440657f223bba23f132f56bc35657569"
+  }
+}

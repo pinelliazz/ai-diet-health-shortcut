@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "dry_run": true,
+  "records": [
+    {
+      "id": "20261201-lunch-02",
+      "datetime": "2026-12-01",
+      "meal": "午餐",
+      "food": "缺少蛋白质字段测试（合成样例）",
+      "calories": 520,
+      "carbs": 75,
+      "fat": 12
+    }
+  ]
+}

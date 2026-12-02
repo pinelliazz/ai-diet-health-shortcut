@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "dry_run": true,
+  "records": [
+    {
+      "id": "20261201-lunch-01",
+      "datetime": "2026-12-01",
+      "calories": 650,
+      "protein": 35,
+      "carbs": 80,
+      "fat": 20
+    },
+    {
+      "id": "20261201-snack-01",
+      "datetime": "2026-12-01",
+      "meal": "加餐",
+      "food": "无糖酸奶（合成样例）",
+      "calories": 110,
+      "protein": 12,
+      "carbs": 7,
+      "fat": 3
+    }
+  ]
+}

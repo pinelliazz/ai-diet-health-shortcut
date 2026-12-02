@@ -1,0 +1,36 @@
+# macOS
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Temporary & Editor files
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+tmp/
+.vscode/
+.idea/
+
+# Local build archives & legacy directory backups
+archive/
+
+# Personal runtime data & local secrets (never commit user health ledgers)
+records/
+ledger.json
+*.ledger.json
+personal/
+*.local.json
+.env
+.env.*

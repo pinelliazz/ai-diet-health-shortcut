@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "dry_run": true,
+  "records": [
+    {
+      "id": "20261201-drink-03",
+      "datetime": "2026-12-01",
+      "calories": 120,
+      "protein": 28,
+      "carbs": 0,
+      "fat": 0
+    }
+  ]
+}

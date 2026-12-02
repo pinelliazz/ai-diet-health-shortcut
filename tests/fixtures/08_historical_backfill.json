@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "dry_run": true,
+  "records": [
+    {
+      "id": "20261128-dinner-01",
+      "datetime": "2026-11-28T19:15:00+08:00",
+      "meal": "晚餐",
+      "food": "三文鱼沙拉（合成样例）",
+      "calories": 580,
+      "protein": 36,
+      "carbs": 42,
+      "fat": 28
+    },
+    {
+      "id": "20261129-lunch-01",
+      "datetime": "2026-11-29",
+      "meal": "午餐",
+      "food": "蔬菜鸡肉卷（仅日期合成样例）",
+      "calories": 610,
+      "protein": 32,
+      "carbs": 74,
+      "fat": 19
+    }
+  ]
+}

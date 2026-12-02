@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "dry_run": true,
+  "records": [
+    {
+      "id": "20261201-lunch-01",
+      "datetime": "2026-12-01",
+      "meal": "午餐",
+      "food": "香煎鸡胸肉糙米饭加量版（合成样例）",
+      "calories": 780,
+      "protein": 42,
+      "carbs": 88,
+      "fat": 26
+    }
+  ]
+}

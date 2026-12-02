@@ -1,0 +1,11 @@
+{
+  "id": "20261201-lunch-recover",
+  "fingerprint": "v2|1796100000|720|34|82|26",
+  "datetime": "2026-12-01T12:40:00+08:00",
+  "label": "午餐 - 杂粮饭配炖牛肉（合成样例）",
+  "status": "in_progress",
+  "calories_state": "done",
+  "protein_state": "pending",
+  "carbs_state": "not_started",
+  "fat_state": "not_started"
+}

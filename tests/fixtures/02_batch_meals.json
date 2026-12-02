@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "dry_run": true,
+  "records": [
+    {
+      "id": "20261201-breakfast-01",
+      "datetime": "2026-12-01",
+      "meal": "早餐",
+      "food": "燕麦牛奶粥配水煮蛋（合成样例）",
+      "calories": 420,
+      "protein": 22,
+      "carbs": 52,
+      "fat": 12
+    },
+    {
+      "id": "20261201-drink-01",
+      "datetime": "2026-12-01",
+      "meal": "饮品",
+      "food": "美式黑咖啡（合成样例）",
+      "calories": 5,
+      "protein": 0.3,
+      "carbs": 0,
+      "fat": 0
+    },
+    {
+      "id": "20261201-dinner-01",
+      "datetime": "2026-12-01T19:15:00+08:00",
+      "meal": "晚餐",
+      "food": "番茄牛肉意面（合成样例）",
+      "calories": 690,
+      "protein": 38,
+      "carbs": 84,
+      "fat": 21
+    }
+  ]
+}

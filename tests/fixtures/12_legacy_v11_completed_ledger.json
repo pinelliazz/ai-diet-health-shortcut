@@ -1,0 +1,12 @@
+{
+  "id": "20261201-lunch-01",
+  "fingerprint": "2026-12-01T12:10:00+08:00|午餐|旧版名称|650.0|35.0|80|20",
+  "datetime": "2026-12-01T12:10:00+08:00",
+  "meal": "午餐",
+  "food": "旧版名称",
+  "status": "completed",
+  "calories_state": "done",
+  "protein_state": "done",
+  "carbs_state": "done",
+  "fat_state": "done"
+}
