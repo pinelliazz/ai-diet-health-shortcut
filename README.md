@@ -1,90 +1,88 @@
-# 🍎 AI饮食记录
+🌐 **Languages**: [English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Norsk Bokmål](README.nb.md)
+
+# 🍎 AI Diet Health Shortcut (`AI饮食记录`)
 
 [![Release](https://img.shields.io/badge/Release-v1.2.2-brightgreen)](https://github.com/pinelliazz/ai-diet-health-shortcut/releases/tag/v1.2.2)
 [![Platform](https://img.shields.io/badge/Platform-iOS%20Shortcuts-007AFF)](https://support.apple.com/guide/shortcuts/welcome/ios)
 [![Apple Health](https://img.shields.io/badge/Integration-Apple%20Health-FF2D55)](https://www.apple.com/ios/health/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Privacy](https://img.shields.io/badge/Shortcut-Local--First%20%7C%20Zero%20Server-success)](#8-隐私保护与已知限制)
+[![Privacy](https://img.shields.io/badge/Shortcut-Local--First%20%7C%20Zero%20Server-success)](#8-privacy--known-limitations)
 
-[中文说明](#-ai饮食记录) | [English Overview](#english-overview)
+**Trying to lose weight but tired of tracking every calorie?**
 
----
+Snap a photo. Let AI estimate your nutrition. Log it to Apple Health with an iPhone Shortcut.
 
-**想减脂，却嫌每天记录热量太麻烦？**
+No tedious food database searches, no manual macro math, and no extra diet-app subscriptions.
 
-拍一张照片，让 AI 帮你估算热量和营养，再通过 iPhone 快捷指令写入 Apple 健康。
+**Make logging every meal a little simpler.**
 
-不用逐个搜索食物，不用手动计算营养，也无需额外订阅饮食记录软件。
+### ✨ Core Features
 
-**让每一餐的记录，都变得简单一点。**
+- 📸 **Snap a photo or describe your meal** — let an AI assistant estimate calories and macros.
+- 🔥 **Logs four core nutrients**: Dietary Energy (`kcal`), Protein (`g`), Carbohydrates (`g`), and Total Fat (`g`).
+- 🍎 **Writes straight to Apple Health via iPhone Shortcuts** (verified on a real iPhone for preview, HealthKit writes, and duplicate skipping).
+- 📅 **Supports full-day batch imports & historical backfilling** — pass just `YYYY-MM-DD` and the Shortcut fills in local runtime `HH:mm:ss`.
+- 🛡️ **Automatic duplicate protection & crash recovery** via a per-meal local ledger and 5-save merged write-ahead log (WAL).
+- 🔓 **Free, open source, and zero extra servers** — the Shortcut itself makes zero network requests and zero Apple Health reads.
+- 🤖 **Works with ChatGPT, Gemini, Claude**, or any AI assistant that can follow the JSON prompt.
 
-### ✨ 核心功能
-
-- 📸 **拍照或描述饮食**，交给 AI 估算营养。
-- 🔥 **记录热量、蛋白质、碳水和脂肪**四项核心营养指标。
-- 🍎 **通过 iPhone 快捷指令写入 Apple 健康**（已通过 iPhone 真机预览、正式写入与重复导入验收）。
-- 📅 **支持全天批量导入与历史补录**，只传日期即可自动补全运行时的本地时分秒。
-- 🛡️ **自动防止重复导入，支持异常中断恢复**（逐餐本地账本 + 5 次合并 WAL 状态保护）。
-- 🔓 **免费开源，快捷指令无需额外服务器**，零主动网络请求、零健康读取动作。
-- 🤖 **兼容 ChatGPT、Gemini 等**任意能够按指令生成标准 JSON 的 AI 助手。
-
-> **重要声明**：营养数据来源于你所选用 AI 助手的合理估算，而非实验室精确测量；本工具仅用于辅助日常饮食数据记录，**不承诺任何减脂或健康效果**。使用过程中需要你手动复制 JSON 并运行快捷指令核对确认，并非全自动无感同步。
+> **Honesty & Accuracy Notice**: Nutrition numbers come from AI estimates, not laboratory measurements. This tool is a personal logging helper and **makes no weight-loss or health promises**. Copying the JSON and confirming the write in Shortcuts remain manual steps (not hands-free sync). While this Shortcut is free and open source, your chosen AI provider may charge subscription or API fees.
 
 ---
 
-## 1. 为什么做这个工具
+## 1. Why This Exists
 
-日常减脂、健身或控制体重时，坚持记录饮食最大的阻碍往往不是「不想记」，而是**操作门槛太高**：
+When trying to lose fat, build muscle, or track daily intake, the hardest part is rarely motivation — it is **friction**:
 
-- 传统食物库需要逐项搜菜名、换算克重、自己凑近似条目，中餐或外食一顿要翻好几分钟；
-- 许多饮食 App 绑定会员订阅或云端账号，健康数据留在第三方服务器；
-- 其实你只需要把「识别食物与估算宏量」交给多模态 AI，再由 iPhone 原生快捷指令把结构化结果稳妥写进 **Apple 健康**。
+- Traditional trackers force you to search ingredients one by one, guess portion weights, and enter restaurant or home-cooked meals item by item;
+- Many apps lock basic macros behind subscriptions or store your eating history on third-party servers;
+- Multimodal AI is already great at estimating a plate of food from a photo or short note, and Apple's built-in **Shortcuts** app can write structured values directly into **Apple Health**.
 
 ---
 
-## 2. 完整流程一览
+## 2. How the Workflow Works
 
 ```text
-[拍食物照片 / 文字描述]
+[Meal photo or short description]
         │
         ▼
-[ChatGPT / Gemini 等 AI 助手]  ──► 生成仅含 6 项必填字段的标准 JSON
+[ChatGPT / Gemini / Claude]  ──► Outputs compact JSON (6 required fields per meal)
         │
-        ▼  (手动复制 JSON，在 iPhone 点击运行「AI饮食记录」)
-[快捷指令本地校验 & 账本预检]
-  ├─ 校验 JSON 结构、数值上限与日期合法性
-  ├─ 对比本地去重账本（已完成且一致直接跳过；同 ID 内容变更拦截）
-  └─ 弹出简洁确认页（可先「查看明细」再「确认写入 Apple 健康」或「完成预览」）
+        ▼  (Copy JSON, then tap「AI饮食记录」Shortcut on iPhone)
+[Local Validation & Ledger Pre-Check]
+  ├─ Validates JSON schema, finite non-negative numbers, limits, and calendar dates
+  ├─ Checks local ledger (skips identical completed IDs; blocks modified same-ID entries)
+  └─ Shows compact summary (tap「查看明细」for details, then「确认写入 Apple 健康」or「完成预览」)
         │
         ▼
-[Apple 健康（膳食能量 / 蛋白质 / 碳水 / 总脂肪）] + [本地账本 records/<id>.json]
+[Apple Health (Dietary Energy / Protein / Carbs / Total Fat)] + [Files Ledger records/<id>.json]
 ```
 
 ---
 
-## 3. 正式版下载（v1.2.2）
+## 3. Download Official Release (`v1.2.2`)
 
-> 当前版本 `v1.2.2` 已通过 iPhone 真机**零写入预览、正式写入 Apple 健康与重复导入去重**验收，可放心安装使用。
+> `v1.2.2` has passed real-iPhone verification for zero-write preview (`dry_run`), Apple Health writing, and duplicate-import skipping.
 
-- **📦 GitHub Release 页面（推荐）**：[AI饮食记录 v1.2.2 Release](https://github.com/pinelliazz/ai-diet-health-shortcut/releases/tag/v1.2.2)
-- **⬇️ 快捷指令直链下载**：[AI饮食记录.shortcut](https://github.com/pinelliazz/ai-diet-health-shortcut/releases/download/v1.2.2/ai-diet-health-shortcut-v1.2.2.shortcut)
-- **🔒 官方校验 SHA-256**：
+- **📦 GitHub Release Page (Recommended)**: [AI饮食记录 v1.2.2 Release](https://github.com/pinelliazz/ai-diet-health-shortcut/releases/tag/v1.2.2)
+- **⬇️ Direct Shortcut Download**: [ai-diet-health-shortcut-v1.2.2.shortcut](https://github.com/pinelliazz/ai-diet-health-shortcut/releases/download/v1.2.2/ai-diet-health-shortcut-v1.2.2.shortcut) *(imports into Shortcuts as「**AI饮食记录**」)*
+- **🔒 Verified SHA-256**:
   ```text
   9d189e91c4e24437ea05a60c144e1963440657f223bba23f132f56bc35657569
   ```
-  下载后可在 Mac 终端运行 `shasum -a 256 'AI饮食记录.shortcut'` 核对文件完整性；所有构建产物哈希均记录于 [release-manifest.json](release-manifest.json)。
+  Verify on Mac with `shasum -a 256 'ai-diet-health-shortcut-v1.2.2.shortcut'` against [release-manifest.json](release-manifest.json).
 
 ---
 
-## 4. iPhone 安装与首次试用（含零写入预览）
+## 4. iPhone Installation & Safe First Trial
 
-### 4.1 安装到 iPhone
-1. 在 iPhone Safari 打开上方 **GitHub Release 页面**或点击**直链下载** [AI饮食记录.shortcut](https://github.com/pinelliazz/ai-diet-health-shortcut/releases/download/v1.2.2/ai-diet-health-shortcut-v1.2.2.shortcut)（若网页弹出预览，请选择「下载」）；也可以先下载到 Mac 再通过隔空投送（AirDrop）发送到 iPhone。
-2. 在「文件」App 或隔空投送弹窗中轻点该文件，选择「**添加快捷指令**」。
-3. 建议将该快捷指令添加到主屏幕、控制中心或 iPhone 操作按钮，日常一餐仅需复制后点一下即可。
+### 4.1 Install on iPhone
+1. Open the **GitHub Release page** or tap the **direct download** ([ai-diet-health-shortcut-v1.2.2.shortcut](https://github.com/pinelliazz/ai-diet-health-shortcut/releases/download/v1.2.2/ai-diet-health-shortcut-v1.2.2.shortcut)) in iPhone Safari (if a preview opens, choose Download), or download on a Mac and AirDrop it to your iPhone.
+2. Open the downloaded file from the **Files** app (or AirDrop prompt) and tap **Add Shortcut**.
+3. Optional convenience: pin it to your Home Screen, Control Center, or Action Button.
 
-### 4.2 先做一次安全预览（不写入任何健康数据）
-复制下面这段合成测试 JSON（保留其中的 `"dry_run": true`），打开「快捷指令」App 运行「**AI饮食记录**」：
+### 4.2 Run a Zero-Write Preview First
+Copy the synthetic JSON below (keep `"dry_run": true`) and run「**AI饮食记录**」in the Shortcuts app:
 
 ```json
 {
@@ -103,105 +101,117 @@
 }
 ```
 
-1. 如果 iPhone 询问是否允许从剪贴板粘贴，选择「允许」（可在快捷指令设置中按需调整）。
-2. 在确认菜单中核对日期与四项营养数值，点击「**完成预览**」。看到「预览测试完成（未写入健康）」即表示解析与预览流程正常，**Apple 健康与本地账本均无新增写入**。
+1. If iOS asks whether to allow pasting from the Clipboard, allow it.
+2. Check the date and four nutrients on screen, then tap「**完成预览**」(*Finish Preview*). When「**预览完成**」appears, neither Apple Health nor the local ledger was modified.
 
 ---
 
-## 5. AI 助手配置教程
+## 5. AI Assistant Setup
 
-本工具兼容 **ChatGPT、Gemini、Claude** 等任意能够遵守输出指令的多模态 AI 助手：
+Compatible with **ChatGPT, Gemini, Claude**, and any AI client supporting custom instructions:
 
-1. 打开仓库中的 [PROJECT_INSTRUCTIONS.md](PROJECT_INSTRUCTIONS.md)，复制其中的项目指令正文。
-2. 在你的 AI 助手新建一个专属对话或 Project / Gem，将上述内容粘贴到**系统指令 / Project Instructions**。
-3. 如使用支持上传参考文档的客户端（如 ChatGPT Projects），建议同时上传 [NUTRITION_PROTOCOL.md](NUTRITION_PROTOCOL.md) 作为项目知识文件，以提升字段格式稳定性。
-
-> 快捷指令本身**完全免费开源**；但你选用的 AI 助手服务（如付费会员或 API 额度）可能由对应服务商收取费用。
+1. Open [docs/instructions/PROJECT_INSTRUCTIONS.en.md](docs/instructions/PROJECT_INSTRUCTIONS.en.md) (see the top bar there for all 6 languages) and copy the prompt block.
+2. Paste it into a dedicated Project, Gem, or Custom Instructions in your AI assistant.
+3. If your client supports knowledge files, attach [NUTRITION_PROTOCOL.en.md](NUTRITION_PROTOCOL.en.md) (canonical Chinese spec: [NUTRITION_PROTOCOL.md](NUTRITION_PROTOCOL.md)) so field rules stay consistent across sessions.
 
 ---
 
-## 6. 日常记录完整操作
+## 6. Daily Workflow & Shortcut UI Translation Guide
 
-1. **喂给 AI**：向已配置好指令的 AI 发送食物照片或饮食描述，如果补录往日餐食请一并说明当地日期（如「昨天中午吃了……」）。
-2. **复制 JSON**：点击 AI 回复代码块右上角的「复制」（日常正式记录时，AI 默认**不输出** `dry_run` 与 `debug_timing`）。
-3. **运行快捷指令**：点击桌面的「**AI饮食记录**」。
-   - 支持单餐导入，也支持一次生成早/中/晚等多餐批量数组（单批最多 50 条）。
-   - 支持仅传 `YYYY-MM-DD` 日期：写入时快捷指令自动拼装当前运行时刻的本地时分秒作为统计时间戳。
-4. **核对并写入**：检查主确认界面的日期与四项汇总营养值（3 餐以上也可先点「**查看明细**」展开逐餐明细），确认无误后点击「**确认写入 Apple 健康**」。
-5. **首次权限授权**：首次正式写入时，iPhone 会弹出「文件保存」授权以及按指标逐项确认的「Apple 健康」权限面板（授权一次后长期生效）。
+> **Current UI Language Note**: In `v1.2.2`, the Shortcut's on-screen prompts and buttons are still in **Simplified Chinese** (`AI饮食记录`). Full UI localization is tracked in our [i18n Roadmap](https://github.com/pinelliazz/ai-diet-health-shortcut/issues?q=is%3Aissue+is%3Aopen+label%3Ai18n). Until then, use the quick reference table below!
+
+### Everyday Steps
+1. **Ask your AI**: Send a meal photo or food description (mention the local calendar date if backfilling a past day).
+2. **Copy JSON**: Copy the JSON block generated by the AI (`dry_run` and `debug_timing` are omitted in normal logging).
+3. **Run the Shortcut**: Tap「**AI饮食记录**」on your iPhone. Supports single meals, multi-meal batches (up to 50 records), and `YYYY-MM-DD` date-only entries.
+4. **Confirm & Save**: Check the date and totals (tap「**查看明细**」for per-meal details if needed), then tap「**确认写入 Apple 健康**」.
+5. **First-Time Permissions**: On your first real write, iOS will prompt once to allow saving ledger files in Files and writing each of the four Apple Health categories.
+
+### Chinese UI Reference Table (`v1.2.2`)
+
+| Shortcut Text (iPhone Screen) | English Meaning | When Shown |
+|---|---|---|
+| `确认写入 Apple 健康` | **Confirm Write to Apple Health** | Main confirmation menu (logs samples & saves ledger) |
+| `查看明细` | **View Details** | Expands scrollable per-meal breakdown |
+| `取消` | **Cancel** | Aborts with zero writes |
+| `完成预览` | **Finish Preview** | Exits a `dry_run: true` preview with zero writes |
+| `预览完成` | **Preview Complete** | Shown after preview finishes cleanly |
+| `无需写入（已跳过或阻止）` | **No Write Needed (Skipped or Blocked)** | All items were duplicates, conflicts, or corrupt |
+| `饮食记录完成` | **Meal Logging Complete** | Final summary after HealthKit writes finish |
+| `查看完整结果` / `完成` | **View Full Results** / **Done** | Final report menu for batches > 3 meals |
+| `待确认` | **Pending** (`pending` WAL state) | Nutrient recorded as pending right before HealthKit write |
+| `稍后处理` | **Handle Later** | Recovery menu: pause safely without overwriting `pending` |
+| `待确认项已写，只补其余` | **Pending Already Logged — Write Remaining Only** | Recovery menu: after verifying `pending` exists in Apple Health |
+| `待确认项未写，一起补写` | **Pending Not Logged — Rewrite Pending & Remaining** | Recovery menu: after verifying `pending` is absent in Apple Health |
 
 ---
 
-## 7. 常见问题 (FAQ)
+## 7. Frequently Asked Questions
 
 <details>
-<summary><b>Q1：为什么健康权限弹窗同时显示「读取权限」和「写入权限」？快捷指令会读取我的健康数据吗？</b></summary>
+<summary><b>Q1: Why does iOS show both "Read" and "Write" toggles in the Health permission sheet?</b></summary>
 
-不会。快捷指令源码中**没有任何读取 Apple 健康的动作**，所有写入动作均为单向写入（膳食能量、蛋白质、碳水化合物、总脂肪）。同时展示「读取」和「写入」开关是 iOS 快捷指令访问 HealthKit 时的系统默认授权面板样式。
+That dual-toggle sheet is Apple's standard Shortcuts permission UI whenever a shortcut interacts with HealthKit types. Inside [source/AI饮食记录.xml](source/AI饮食记录.xml), there are **zero Health read actions** (`Find Health Samples` / `Get Details` are prohibited and tested against in `tests/`).
 
 </details>
 
 <details>
-<summary><b>Q2：为什么文件保存授权弹窗里有时会显示我刚刚复制的饮食 JSON？</b></summary>
+<summary><b>Q2: Why did the Files save permission prompt display my pasted meal JSON?</b></summary>
 
-这是 iOS 快捷指令的数据溯源（Content Attribution）隐私提示：由于输入源来自剪贴板，系统在首次授权文件保存时会提示数据血缘来源。实际保存到 `Shortcuts/AI饮食记录/records/<id>.json` 的是结构化账本状态文件（含 ID、时间、标签、指纹与写入状态），并非原始输入。
-
-</details>
-
-<details>
-<summary><b>Q3：同一顿饭重复估算或误点了两次快捷指令，热量会翻倍吗？</b></summary>
-
-只要保留相同的 `id`，**不会翻倍**。快捷指令先核对本地账本：若同一 `id` 已完成写入且日期与四项营养一致，会自动跳过；若同一 `id` 的日期或营养数值发生变化，会弹出冲突阻止。  
-**注意**：由于本快捷指令不读取 Apple 健康，你在「健康」App 或其他第三方 App 里手工录入的数据不在本账本中，**请勿再让 AI 生成同一餐食以免重复累计**（Apple 健康对 4 项营养均按累计相加统计）。
+iOS Shortcuts tracks Content Attribution when data originates from the Clipboard and displays the input origin in the first-run save disclosure. The actual file saved under `Shortcuts/AI饮食记录/records/<id>.json` is only the structured WAL ledger JSON (ID, timestamp, optional label, fingerprint, and nutrient states).
 
 </details>
 
 <details>
-<summary><b>Q4：写入一半意外中断（如锁屏、切走 App 或权限被拒）怎么办？</b></summary>
+<summary><b>Q3: What happens if I accidentally import the same meal twice?</b></summary>
 
-不用删账本。用同一份 JSON 再次运行快捷指令，中断恢复菜单会明确标出中断前处于 `pending`（「待确认」）的营养项。请先打开「Apple 健康 → 浏览 → 营养」查看该项是否已经落入：
-- 已写入：选「待确认项已写，只补其余」；
-- 未写入：选「待确认项未写，一起补写」；
-- 拿不准：选「稍后处理」。
+If the meal keeps the same `id` and matching timestamp/macros, the Shortcut automatically skips it so calories are not doubled. If the timestamp or nutrient numbers changed under the same `id`, it blocks the write as a conflict.  
+**Important**: Because this Shortcut does not read Apple Health, meals you logged manually inside the Health app or another tracker are **not** in its ledger — ask your AI to skip those meals so Apple Health does not sum them twice.
+
+</details>
+
+<details>
+<summary><b>Q4: What if the run is interrupted mid-write?</b></summary>
+
+Do not delete your ledger. Re-run the Shortcut with the same JSON. Any nutrient in `待确认` (`pending`) state must first be checked inside **Apple Health → Browse → Nutrition**, then select「待确认项已写，只补其余」,「待确认项未写，一起补写」, or「稍后处理」if unsure.
 
 </details>
 
 ---
 
-## 8. 隐私保护与已知限制
+## 8. Privacy & Known Limitations
 
-请清晰区分整个工作流中三个环节的数据边界：
+Keep the three data boundaries in mind:
 
-1. **上游 AI 助手**：你主动发送给 ChatGPT / Gemini 等服务的餐食照片与文字描述，由你选用的 AI 服务商按其隐私政策处理。
-2. **本快捷指令本身**：收到 JSON 后完全在 iPhone 本地完成校验、账本比对与 Apple 健康写入；**无任何网络请求动作，无任何健康数据读取动作**。
-3. **存储与系统同步**：账本文件保存在「文件」App 中快捷指令所使用的存储路径（`Shortcuts/AI饮食记录/records/`）。若你的设备开启了 iCloud Drive 或 Apple 健康同步，账本与健康样本会随各自的系统/云服务提供方设置同步。
+1. **Upstream AI Provider**: Meal photos and text you send to ChatGPT, Gemini, or Claude are processed by that service under its own terms and privacy policy.
+2. **This Shortcut (`AI饮食记录`)**: Runs entirely locally on your iPhone. It makes **zero network requests** and performs **zero Apple Health reads**.
+3. **Storage & Device Sync**: WAL ledger files live in iOS Files (`Shortcuts/AI饮食记录/records/`). If iCloud Drive (or another File Provider) and Apple Health iCloud sync are enabled on your device, those files and Health samples follow your system sync settings.
 
-更多技术边界（例如缺乏跨文件+健康原子事务、并发窗口说明、未来重复导入提示文案的 UX 优化计划）请查阅 [KNOWN_LIMITATIONS_AND_CHECKLIST.md](KNOWN_LIMITATIONS_AND_CHECKLIST.md)。
-
----
-
-## 9. 技术架构、开发指南、许可证与致谢
-
-- **目录结构**：
-  - [source/build_shortcut.py](source/build_shortcut.py) & [source/AI饮食记录.xml](source/AI饮食记录.xml)：洁净室 Python 生成器与未签名 Plist XML
-  - [tests/](tests/)：45 项静态审计、WorkflowKit 原生反序列化、WAL/中断/并发与跨午夜离线回归测试
-  - [NUTRITION_PROTOCOL.md](NUTRITION_PROTOCOL.md)：JSON v1 通信协议（6 项必填 + 2 项可选）与 v2 指纹规范
-  - [CHANGELOG.md](CHANGELOG.md)：版本变更记录
-  - [AGENTS.md](AGENTS.md)：构建、校验、原生签名及从私人开发仓到独立公开仓的安全发布流程
-  - [release-manifest.json](release-manifest.json)：官方构建产物 SHA-256 清单
-- **开源许可证**：本项目代码、快捷指令工作流与文档采用 [MIT License](LICENSE)。
-- **第三方致谢**：
-  - 感谢 Federico Viticci / MacStories 的 [Shortcuts Playground](https://github.com/viticci/shortcuts-playground-plugin)（MIT License）提供快捷指令 Plist 结构约定及静态校验参考工具；
-  - 感谢 PrajwalSood 的 [OpenNutriSync](https://github.com/PrajwalSood/OpenNutriSync)（GPL-2.0 License）提供 Shortcuts HealthKit 与 URL Scheme 导入模式参考（本发布包不含其源代码或工作流文件）。
+See [KNOWN_LIMITATIONS_AND_CHECKLIST.md](KNOWN_LIMITATIONS_AND_CHECKLIST.md) for concurrency TOCTOU bounds, recovery guarantees, and upcoming UX polish items (such as clearer duplicate-skip copy).
 
 ---
 
-## English Overview
+## 9. Architecture, Development, License & Attributions
 
-**AI Diet Health Shortcut (`AI饮食记录`)** is a free, open-source, local-first iPhone Shortcut that converts AI-estimated meal JSON into **Apple Health** nutrition samples (`Dietary Calories`, `Protein`, `Carbohydrates`, and `Total Fat`).
+- **Repository Layout**:
+  - [source/build_shortcut.py](source/build_shortcut.py) & [source/AI饮食记录.xml](source/AI饮食记录.xml): clean-room Python generator and unsigned plist XML
+  - [tests/](tests/): 45 offline automated tests covering plist validity, UTF-16 offsets, `WorkflowKit` deserialization, WAL states, and recovery edge cases
+  - [NUTRITION_PROTOCOL.en.md](NUTRITION_PROTOCOL.en.md) / [NUTRITION_PROTOCOL.md](NUTRITION_PROTOCOL.md): bilingual JSON `version: 1` spec & `v2` fingerprint rules
+  - [CHANGELOG.md](CHANGELOG.md): release history
+  - [AGENTS.md](AGENTS.md): contributor/agent workflow, verification gates, safe public sync, and i18n maintenance rules
+  - [CONTRIBUTING.md](CONTRIBUTING.md): community contribution & privacy guidelines
+  - [release-manifest.json](release-manifest.json): SHA-256 verification manifest
+- **License**: Released under the [MIT License](LICENSE).
+- **Third-Party Attributions**:
+  - Federico Viticci / MacStories — [Shortcuts Playground](https://github.com/viticci/shortcuts-playground-plugin) (MIT License), referenced for plist conventions and external validation/signing tools;
+  - PrajwalSood — [OpenNutriSync](https://github.com/PrajwalSood/OpenNutriSync) (GPL-2.0 License), referenced for Shortcuts HealthKit and URL Scheme patterns (none of its source code or shortcut artifacts are distributed here).
 
-- **Latest Verified Release**: [`v1.2.2`](https://github.com/pinelliazz/ai-diet-health-shortcut/releases/tag/v1.2.2) — passed on-device iPhone verification for zero-write preview (`dry_run`), HealthKit logging, and duplicate-import skipping.
-- **Direct Download**: [`AI饮食记录.shortcut`](https://github.com/pinelliazz/ai-diet-health-shortcut/releases/download/v1.2.2/ai-diet-health-shortcut-v1.2.2.shortcut) (SHA-256: `9d189e91c4e24437ea05a60c144e1963440657f223bba23f132f56bc35657569`, verifiable via [release-manifest.json](release-manifest.json)).
-- **Key Features**: Works with any AI assistant (ChatGPT, Gemini, Claude) using [PROJECT_INSTRUCTIONS.md](PROJECT_INSTRUCTIONS.md) and [NUTRITION_PROTOCOL.md](NUTRITION_PROTOCOL.md); supports single-meal & batch import (up to 50 items), date-only local-time resolution, 5-save merged WAL ledgers with interrupt recovery, and safe deduplication.
-- **Privacy & Honesty Notice**: Nutritional values are AI estimates (not exact measurements), and weight-loss results are never promised. Copying JSON and confirming in Shortcuts remain manual steps. The Shortcut itself makes **zero network requests** and **never reads Apple Health data**; meal photos/descriptions you send to an AI provider follow that provider's policies, and saved ledger files follow your iOS File Provider (e.g. iCloud Drive) sync settings.
-- **License**: [MIT License](LICENSE).
+---
+
+## 10. Contributors Welcome
+
+We warmly welcome users and contributors from every language and region! Whether you want to polish translations, improve onboarding docs, report how the Shortcut behaves on your iOS version/locale, or help design native multi-language Shortcut UI support:
+
+- 🌍 **Internationalization Roadmap**: Documentation & AI prompts are available in 6 languages; native Shortcut UI localization is next. Check the [i18n Issues](https://github.com/pinelliazz/ai-diet-health-shortcut/issues?q=is%3Aissue+is%3Aopen+label%3Ai18n) to review the roadmap or claim a language.
+- 🌱 **Good First Issues**: Translation reviews, permission/install walkthrough improvements, duplicate-prompt copy refinements, and iOS compatibility feedback — browse [good first issues](https://github.com/pinelliazz/ai-diet-health-shortcut/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
+- 📖 **Read First**: Please check [CONTRIBUTING.md](CONTRIBUTING.md) for issue claiming, PR workflow, offline testing, and strict privacy rules.

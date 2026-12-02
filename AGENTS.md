@@ -75,3 +75,16 @@
    - 更新 `README.md`、`CHANGELOG.md`、`KNOWN_LIMITATIONS_AND_CHECKLIST.md` 后创建定稿 commit 与附注标签 `vX.Y.Z`；
    - 推送 `main` 与 `vX.Y.Z` 至公开 GitHub 仓库并创建对应 Release，附上经核验的 `.shortcut` 安装包（不再重构建或重签）；
    - 从线上 Release 下载直链重新下载安装包，本地校验其 SHA-256 与 `release-manifest.json` 完全一致后方可视为发布完成。
+
+---
+
+## 6. 多语言文档维护规范
+
+- **事实基准**：以简体中文文档（`README.zh-CN.md`、`PROJECT_INSTRUCTIONS.md`、`NUTRITION_PROTOCOL.md`）作为功能、协议、权限、隐私与已知限制的内容事实基准。
+- **同步检查**：每当功能、JSON 协议、版本号、Release 下载直链、SHA-256 或安全说明发生变化时，必须同步检查并更新所有语言的 `README*.md`、`docs/instructions/PROJECT_INSTRUCTIONS.*.md` 以及 `NUTRITION_PROTOCOL.en.md`。
+- **一致性核对项**：
+  1. 顶部多语言切换导航在所有语言中完整且相对路径正确；
+  2. 版本号、Release 下载 URL、签名包 SHA-256 与 `release-manifest.json` 完全一致；
+  3. 所有 JSON 字段名、校验上限、`id` 规则与合成示例保持一致；
+  4. 隐私边界（上游 AI 服务 vs 纯本地快捷指令 vs 文件提供方同步）及真机验收边界表述一致，无夸大或个人隐私数据。
+- **轻量原则**：直接维护仓库内清晰可读的 Markdown 文档，**不为多语言翻译引入复杂的静态站点或自动文档构建系统**。
