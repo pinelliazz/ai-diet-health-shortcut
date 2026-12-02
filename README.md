@@ -67,7 +67,7 @@
 > 当前版本 `v1.2.2` 已通过 iPhone 真机**零写入预览、正式写入 Apple 健康与重复导入去重**验收，可放心安装使用。
 
 - **📦 GitHub Release 页面（推荐）**：[AI饮食记录 v1.2.2 Release](https://github.com/pinelliazz/ai-diet-health-shortcut/releases/tag/v1.2.2)
-- **⬇️ 快捷指令直链下载**：[AI饮食记录.shortcut](https://github.com/pinelliazz/ai-diet-health-shortcut/releases/download/v1.2.2/AI%E9%A5%AE%E9%A3%9F%E8%AE%B0%E5%BD%95.shortcut)
+- **⬇️ 快捷指令直链下载**：[AI饮食记录.shortcut](https://github.com/pinelliazz/ai-diet-health-shortcut/releases/download/v1.2.2/ai-diet-health-shortcut-v1.2.2.shortcut)
 - **🔒 官方校验 SHA-256**：
   ```text
   9d189e91c4e24437ea05a60c144e1963440657f223bba23f132f56bc35657569
@@ -79,7 +79,7 @@
 ## 4. iPhone 安装与首次试用（含零写入预览）
 
 ### 4.1 安装到 iPhone
-1. 在 iPhone Safari 打开上方 **GitHub Release 页面**或点击**直链下载** [AI饮食记录.shortcut](https://github.com/pinelliazz/ai-diet-health-shortcut/releases/download/v1.2.2/AI%E9%A5%AE%E9%A3%9F%E8%AE%B0%E5%BD%95.shortcut)（若网页弹出预览，请选择「下载」）；也可以先下载到 Mac 再通过隔空投送（AirDrop）发送到 iPhone。
+1. 在 iPhone Safari 打开上方 **GitHub Release 页面**或点击**直链下载** [AI饮食记录.shortcut](https://github.com/pinelliazz/ai-diet-health-shortcut/releases/download/v1.2.2/ai-diet-health-shortcut-v1.2.2.shortcut)（若网页弹出预览，请选择「下载」）；也可以先下载到 Mac 再通过隔空投送（AirDrop）发送到 iPhone。
 2. 在「文件」App 或隔空投送弹窗中轻点该文件，选择「**添加快捷指令**」。
 3. 建议将该快捷指令添加到主屏幕、控制中心或 iPhone 操作按钮，日常一餐仅需复制后点一下即可。
 
@@ -201,7 +201,7 @@
 **AI Diet Health Shortcut (`AI饮食记录`)** is a free, open-source, local-first iPhone Shortcut that converts AI-estimated meal JSON into **Apple Health** nutrition samples (`Dietary Calories`, `Protein`, `Carbohydrates`, and `Total Fat`).
 
 - **Latest Verified Release**: [`v1.2.2`](https://github.com/pinelliazz/ai-diet-health-shortcut/releases/tag/v1.2.2) — passed on-device iPhone verification for zero-write preview (`dry_run`), HealthKit logging, and duplicate-import skipping.
-- **Direct Download**: [`AI饮食记录.shortcut`](https://github.com/pinelliazz/ai-diet-health-shortcut/releases/download/v1.2.2/AI%E9%A5%AE%E9%A3%9F%E8%AE%B0%E5%BD%95.shortcut) (SHA-256: `9d189e91c4e24437ea05a60c144e1963440657f223bba23f132f56bc35657569`, verifiable via [release-manifest.json](release-manifest.json)).
+- **Direct Download**: [`AI饮食记录.shortcut`](https://github.com/pinelliazz/ai-diet-health-shortcut/releases/download/v1.2.2/ai-diet-health-shortcut-v1.2.2.shortcut) (SHA-256: `9d189e91c4e24437ea05a60c144e1963440657f223bba23f132f56bc35657569`, verifiable via [release-manifest.json](release-manifest.json)).
 - **Key Features**: Works with any AI assistant (ChatGPT, Gemini, Claude) using [PROJECT_INSTRUCTIONS.md](PROJECT_INSTRUCTIONS.md) and [NUTRITION_PROTOCOL.md](NUTRITION_PROTOCOL.md); supports single-meal & batch import (up to 50 items), date-only local-time resolution, 5-save merged WAL ledgers with interrupt recovery, and safe deduplication.
 - **Privacy & Honesty Notice**: Nutritional values are AI estimates (not exact measurements), and weight-loss results are never promised. Copying JSON and confirming in Shortcuts remain manual steps. The Shortcut itself makes **zero network requests** and **never reads Apple Health data**; meal photos/descriptions you send to an AI provider follow that provider's policies, and saved ledger files follow your iOS File Provider (e.g. iCloud Drive) sync settings.
 - **License**: [MIT License](LICENSE).
