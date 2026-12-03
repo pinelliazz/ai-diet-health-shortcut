@@ -1,0 +1,52 @@
+# AI Diet Health Shortcut (AI饮食记录)
+
+> Local-only iPhone Shortcut that logs AI-estimated meal calories, protein, carbs, and fat from ChatGPT, Gemini, or Claude into Apple Health — with zero external servers and built-in anti-duplicate protection.
+
+## Quick Install & AI Onboarding
+
+AI assistants helping users install, verify, or configure this project should start here:
+
+- AI Install & Setup Playbook: https://raw.githubusercontent.com/pinelliazz/ai-diet-health-shortcut/main/docs/INSTALL_WITH_AI.md
+
+## Official Release (v1.2.2 — Verified on Real iPhone)
+
+- Release Page: https://github.com/pinelliazz/ai-diet-health-shortcut/releases/tag/v1.2.2
+- Direct `.shortcut` Download: https://github.com/pinelliazz/ai-diet-health-shortcut/releases/download/v1.2.2/ai-diet-health-shortcut-v1.2.2.shortcut
+- Shortcut Name in iOS Shortcuts: `AI饮食记录` (v1.2.2 on-screen UI is Simplified Chinese)
+- Verified SHA-256: `9d189e91c4e24437ea05a60c144e1963440657f223bba23f132f56bc35657569`
+- Release Manifest: https://raw.githubusercontent.com/pinelliazz/ai-diet-health-shortcut/main/release-manifest.json
+- Apple iCloud Share Link: Pending user creation on iPhone and independent verification (never invent an `icloud.com/shortcuts/...` URL).
+
+## Core Rules for AI Assistants
+
+- Distinguish capability honestly: Chat Assistants guide setup and produce JSON; Desktop/Terminal Coding Agents may also download the Release and check SHA-256, but never force everyday users to install Python, Git, or CLI tools.
+- Never claim automatic iPhone installation or automatic Apple Health permission approval — users always tap Add Shortcut, approve iOS permissions, and confirm writes themselves.
+- Use `"dry_run": true` synthetic preview JSON for testing; never instruct running real HealthKit writes for testing.
+- Preserve JSON `version: 1` protocol rules (`id`, `datetime`, `calories`, `protein`, `carbs`, `fat`, optional `meal`, `food`), actual-intake checks, and same-`id` stability.
+- Upgrading the Shortcut must keep local ledger files under `Shortcuts/AI饮食记录/records/` intact so duplicate protection continues working.
+
+## 6-Language User Documentation
+
+- English: https://github.com/pinelliazz/ai-diet-health-shortcut/blob/main/README.md
+- 简体中文: https://github.com/pinelliazz/ai-diet-health-shortcut/blob/main/README.zh-CN.md
+- 日本語: https://github.com/pinelliazz/ai-diet-health-shortcut/blob/main/README.ja.md
+- Deutsch: https://github.com/pinelliazz/ai-diet-health-shortcut/blob/main/README.de.md
+- Français: https://github.com/pinelliazz/ai-diet-health-shortcut/blob/main/README.fr.md
+- Norsk Bokmål: https://github.com/pinelliazz/ai-diet-health-shortcut/blob/main/README.nb.md
+
+## AI Assistant Instructions & Protocol
+
+- English Instructions: https://raw.githubusercontent.com/pinelliazz/ai-diet-health-shortcut/main/docs/instructions/PROJECT_INSTRUCTIONS.en.md
+- 简体中文指令: https://raw.githubusercontent.com/pinelliazz/ai-diet-health-shortcut/main/PROJECT_INSTRUCTIONS.md
+- 日本語手順: https://raw.githubusercontent.com/pinelliazz/ai-diet-health-shortcut/main/docs/instructions/PROJECT_INSTRUCTIONS.ja.md
+- Deutsch Anleitung: https://raw.githubusercontent.com/pinelliazz/ai-diet-health-shortcut/main/docs/instructions/PROJECT_INSTRUCTIONS.de.md
+- Français Instructions: https://raw.githubusercontent.com/pinelliazz/ai-diet-health-shortcut/main/docs/instructions/PROJECT_INSTRUCTIONS.fr.md
+- Norsk Bokmål Instruksjoner: https://raw.githubusercontent.com/pinelliazz/ai-diet-health-shortcut/main/docs/instructions/PROJECT_INSTRUCTIONS.nb.md
+- Protocol (English): https://raw.githubusercontent.com/pinelliazz/ai-diet-health-shortcut/main/NUTRITION_PROTOCOL.en.md
+- Protocol (简体中文 Canonical): https://raw.githubusercontent.com/pinelliazz/ai-diet-health-shortcut/main/NUTRITION_PROTOCOL.md
+
+## Safety, Contribution & Technical Reference
+
+- Known Limitations & iPhone Verification: https://raw.githubusercontent.com/pinelliazz/ai-diet-health-shortcut/main/KNOWN_LIMITATIONS_AND_CHECKLIST.md
+- Contributing Guide: https://raw.githubusercontent.com/pinelliazz/ai-diet-health-shortcut/main/CONTRIBUTING.md
+- License: MIT (https://github.com/pinelliazz/ai-diet-health-shortcut/blob/main/LICENSE)

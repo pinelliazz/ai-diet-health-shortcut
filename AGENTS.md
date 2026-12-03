@@ -63,8 +63,9 @@
 1. **物理与历史彻底隔离**：
    - 私人开发仓库仅作日常开发与保留完整迭代历史之用，**严禁将私人仓库直接推送或挂载至公开 GitHub remote**。
    - 公开仓库只维护面向外部发布的干净提交历史与版本标签，不得同步私人实验分支、本地账本或归档备份目录。
-2. **基于白名单的文件快照同步**：
-   - 发版前，在独立公开仓库检出中仅从已验收的私人稳定快照按**允许清单**同步代码、XML、签名 `.shortcut`、测试、协议与文档；
+2. **基于白名单的文件快照同步与公开资产保护**：
+   - 发版前，在独立公开仓库检出中仅从已验收的私人稳定快照按**允许清单**同步核心发布文件（`source/`、`AI饮食记录.shortcut`、`tests/`、`release-manifest.json`、`CHANGELOG.md`、`KNOWN_LIMITATIONS_AND_CHECKLIST.md`、`PROJECT_INSTRUCTIONS.md`、`NUTRITION_PROTOCOL.md`）；
+   - **公开独有资产保护规则（强制）**：严禁直接用私人快照覆盖公开仓库独立维护的多语言文档、AI 引导文档与社区贡献内容，包括：`README.md`、`README.zh-CN.md`、`README.ja.md`、`README.de.md`、`README.fr.md`、`README.nb.md`、`NUTRITION_PROTOCOL.en.md`、`docs/instructions/`、`docs/INSTALL_WITH_AI.md`、`llms.txt`、`CONTRIBUTING.md` 以及已合并的社区 PR 改动；核心功能或协议变更时，必须在此基础上逐项人工核对并同步更新公开独有文档，而不是整文件覆盖。
    - 禁止覆盖或携带 `.gitignore` 之外的缓存、临时文件、本地目录备份或任何测试账本。
 3. **发版前四项强制门禁**：
    - **构建与包一致校验**：确认 `source/build_shortcut.py` 重新生成的 XML 与库内 `source/AI饮食记录.xml` 语义完全一致；用 `aea` / `aa` 解包签名 `.shortcut`，确认包内 `Shortcut.wflow` 动作与参数与 XML 100% 一致，且记录进 `release-manifest.json` 的 SHA-256 无误。
@@ -81,10 +82,11 @@
 ## 6. 多语言文档维护规范
 
 - **事实基准**：以简体中文文档（`README.zh-CN.md`、`PROJECT_INSTRUCTIONS.md`、`NUTRITION_PROTOCOL.md`）作为功能、协议、权限、隐私与已知限制的内容事实基准。
-- **同步检查**：每当功能、JSON 协议、版本号、Release 下载直链、SHA-256 或安全说明发生变化时，必须同步检查并更新所有语言的 `README*.md`、`docs/instructions/PROJECT_INSTRUCTIONS.*.md` 以及 `NUTRITION_PROTOCOL.en.md`。
+- **同步检查**：每当功能、JSON 协议、版本号、Release 下载直链、iCloud 分享链接、SHA-256 或安全说明发生变化时，必须同步检查并更新所有语言的 `README*.md`、`docs/instructions/PROJECT_INSTRUCTIONS.*.md`、`NUTRITION_PROTOCOL.en.md`、`docs/INSTALL_WITH_AI.md` 与 `llms.txt`。
 - **一致性核对项**：
-  1. 顶部多语言切换导航在所有语言中完整且相对路径正确；
-  2. 版本号、Release 下载 URL、签名包 SHA-256 与 `release-manifest.json` 完全一致；
-  3. 所有 JSON 字段名、校验上限、`id` 规则与合成示例保持一致；
-  4. 隐私边界（上游 AI 服务 vs 纯本地快捷指令 vs 文件提供方同步）及真机验收边界表述一致，无夸大或个人隐私数据。
+  1. 顶部多语言切换导航在所有语言中完整且相对路径正确，所有外部用户文档保持统一结构；
+  2. 非中文 README 主标题（`H1`）使用各自自然本地化名称（不额外附带中文括号），正文操作步骤与按钮对照表保留必要的 `AI饮食记录` 名称及准确中文按钮翻译，绝不将「文档国际化」宣传为「快捷指令界面已完成国际化」；
+  3. 版本号、Release 下载 URL、签名包 SHA-256 与 `release-manifest.json` 完全一致；未经独立解包校验的 iCloud 分享链接不得写入文档；
+  4. 所有 JSON 字段名、校验上限、`id` 规则与合成示例保持一致；
+  5. 隐私边界（上游 AI 服务 vs 纯本地快捷指令 vs 文件提供方同步）及真机验收边界表述一致，无夸大或个人隐私数据。
 - **轻量原则**：直接维护仓库内清晰可读的 Markdown 文档，**不为多语言翻译引入复杂的静态站点或自动文档构建系统**。

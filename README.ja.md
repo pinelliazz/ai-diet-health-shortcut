@@ -1,88 +1,147 @@
 🌐 **Languages**: [English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Norsk Bokmål](README.nb.md)
 
-# 🍎 AI食事記録（`AI饮食记录`）
+# 🍎 AI食事記録
 
 [![Release](https://img.shields.io/badge/Release-v1.2.2-brightgreen)](https://github.com/pinelliazz/ai-diet-health-shortcut/releases/tag/v1.2.2)
+[![Install with AI](https://img.shields.io/badge/Install%20with%20AI-Guide-blueviolet)](docs/INSTALL_WITH_AI.md)
 [![Platform](https://img.shields.io/badge/Platform-iOS%20Shortcuts-007AFF)](https://support.apple.com/guide/shortcuts/welcome/ios)
 [![Apple Health](https://img.shields.io/badge/Integration-Apple%20Health-FF2D55)](https://www.apple.com/ios/health/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Privacy](https://img.shields.io/badge/Shortcut-Local--First%20%7C%20Zero%20Server-success)](#8-プライバシー保護と既知の制限)
 
-**減量したいのに、毎日のカロリー計算や記録が面倒で続いていませんか？**
+**減量や体調管理のために食事を記録したいのに、毎日のカロリー計算が面倒になっていませんか？**
 
-食事の写真を撮って AI にカロリーと栄養素を推定してもらい、iPhone の「ショートカット」で **Apple ヘルスケア**へそのまま記録できます。
+食事の写真を撮るか食べたものを伝えるだけで、ChatGPT・Gemini・Claude がカロリーと三大栄養素を推定し、無料・オープンソースの iPhone ショートカットからそのまま **Apple ヘルスケア**へ記録できます。
 
-食品データベースを一つひとつ検索したり、電卓で栄養量を計算したり、月額課金の食事管理アプリを追加契約したりする必要はありません。
+食品データベースを一つずつ検索したり、手計算したり、有料の食事管理アプリを追加契約したりする必要はありません。
 
-**毎回の食事記録を、もう少しシンプルに。**
-
-### ✨ 主な機能
-
-- 📸 **写真やメモから AI が栄養素を推定**。
-- 🔥 **4 つの主要栄養指標**（摂取エネルギー `kcal`・タンパク質 `g`・炭水化物 `g`・総脂質 `g`）を Apple ヘルスケアへ書き込み。
-- 🍎 **iPhone 実機で動作確認済み**（ゼロ書き込みプレビュー・本書き込み・重複スキップ）。
-- 📅 **1 日分の一括インポートと過去日の追記に対応**（`YYYY-MM-DD` のみを渡すと実行時のローカル時刻を自動補完）。
-- 🛡️ **重複登録を自動ブロック＆中断時の安全リカバリ**（1 食ごとのローカル台帳＋5 回マージ WAL 保護）。
-- 🔓 **完全無料・オープンソース・追加サーバー不要**（ショートカット自体は外部通信ゼロ・ヘルスケア読み取りゼロ）。
-- 🤖 **ChatGPT、Gemini、Claude** など、指定の JSON を出力できる AI アシスタントに対応。
-
-> **ご注意（事実に基づく表示）**：栄養数値は AI による妥当な推定値であり、厳密な実測値ではありません。本ツールは食事記録の補助を目的としており、**減量効果や健康上の成果を保証するものではありません**。JSON のコピーおよびショートカット上での確認・実行は手動操作が必要です。ショートカット本体は無料・オープンソースですが、ご利用の AI サービスによっては料金が発生する場合があります。
+> **正確性・免責に関するご案内**: 栄養数値は AI による推定値であり、検査機関の精密測定ではありません。本ツールは減量効果や医療上の成果を保証するものではありません。保存前には必ず iPhone 画面で内容を確認し、ご自身で確定してください。ショートカット自体は完全無料・オープンソースですが、利用する AI サービス側のプランや回数制限が適用される場合があります。  
+> **UI 言語について（`v1.2.2`）**: 現バージョンの iPhone ショートカット内部の表示・ボタンは **簡体字中国語**（`AI饮食记录`）のままです。下の [中国語 UI 対照表](#53-中国語ショートカット-ui-対照表v122) をご覧いただくか、[多言語 UI ロードマップ](https://github.com/pinelliazz/ai-diet-health-shortcut/issues?q=is%3Aissue+is%3Aopen+label%3Ai18n) から翻訳にご協力ください。
 
 ---
 
-## 1. 解決したい課題
+## 1. インストール方法を選ぶ
 
-ボディメイクや体重管理において食事記録が途切れる最大の原因は、多くの場合「意志の弱さ」ではなく**入力の手間**です：
+一般の iPhone ユーザーは Python・Git・CLI などの開発ツールを**一切不要**です。使いやすい方法から始められます。
 
-- 従来のアプリでは料理名や食材を 1 品ずつ検索し、グラム数を換算し続ける手間がかかります；
-- 有料プランへの課金や、食事ログをクラウドサーバーに預けることに抵抗がある場合もあります；
-- マルチモーダル AI に「料理の識別と栄養推定」を任せ、iPhone 標準の **ショートカット** App で **Apple ヘルスケア** に安全に記録できれば、ずっと気軽に続けられます。
+### A. iPhone に直接インストール（一般ユーザーにおすすめ）
 
----
+- **⬇️ 直接ダウンロード（`v1.2.2`）**: [`ai-diet-health-shortcut-v1.2.2.shortcut` をダウンロード](https://github.com/pinelliazz/ai-diet-health-shortcut/releases/download/v1.2.2/ai-diet-health-shortcut-v1.2.2.shortcut) — iPhone の **Safari** で開いて保存し、ファイルをタップして「**ショートカットを追加**」を押します（ショートカット一覧には「**AI饮食记录**」として追加されます）。
+- **☁️ Apple iCloud 共有リンク**: *検証待ち。* 実機検証済みの `v1.2.2` から作成した公式 `icloud.com/shortcuts/...` リンクは、個人データ等が含まれないことを独立検証したうえで後日ここへ追加します。
 
-## 2. 全体の流れ
+### B. AI と一緒にインストール（AI ユーザーにおすすめ）
+
+下のプロンプトを **ChatGPT・Gemini・Claude・Codex・Antigravity** にそのまま貼り付けてください：
 
 ```text
-[食事の写真・テキストメモ]
-        │
-        ▼
-[ChatGPT / Gemini などの AI]  ──► 必須 6 項目を含む標準 JSON を出力
-        │
-        ▼  (JSON をコピーし、iPhone でショートカット「AI饮食记录」を実行)
-[ローカル検証 & 台帳プリチェック]
-  ├─ JSON 構文・非負数値・上限値・暦日の妥当性をチェック
-  ├─ ローカル台帳を照合（登録済みかつ同内容ならスキップ／同 ID で値変更時はブロック）
-  └─ コンパクトな確認画面を表示（「查看明细」で詳細確認 →「确认写入 Apple 健康」または「完成预览」）
-        │
-        ▼
-[Apple ヘルスケア（摂取エネルギー / タンパク質 / 炭水化物 / 総脂質）] + [ファイル台帳 records/<id>.json]
+https://raw.githubusercontent.com/pinelliazz/ai-diet-health-shortcut/main/docs/INSTALL_WITH_AI.md を読んで、日本語で iPhone ショートカット「AI饮食记录」のインストールと初期設定を手順どおり案内してください。最初は Apple ヘルスケアに書き込まない dry_run プレビューテストから始めてください。
 ```
 
----
+- **通常のチャット AI（ChatGPT・Gemini・Claude）**: ガイドと日本語設定手順を読み取り、iPhone への導入・AI 設定・安全なゼロ書き込みテスト（`dry_run`）まで順番に案内します。
+- **PC 操作やターミナル権限のある Agent（Codex・Antigravity など）**: 公式 Release ファイルのダウンロードや SHA-256 検証、ローカル設定ファイルの準備まで支援できます。ただし **iPhone 上での「ショートカットを追加」、Apple ヘルスケア権限の許可、書き込み確定**は必ずユーザーご自身の操作が必要です。
+- *（AI が GitHub の URL を開けない場合は、下の「[オフライン代替プロンプト](#オフライン代替ai-が-github-リンクを開けない場合)」をご利用ください。）*
 
-## 3. 正式版ダウンロード（`v1.2.2`）
+### C. 手動インストール
 
-> `v1.2.2` は iPhone 実機にて**ゼロ書き込みプレビュー・Apple ヘルスケア本書き込み・重複スキップ**の動作確認が完了しています。
-
-- **📦 GitHub Release ページ（推奨）**：[AI饮食记录 v1.2.2 Release](https://github.com/pinelliazz/ai-diet-health-shortcut/releases/tag/v1.2.2)
-- **⬇️ 直接ダウンロード**：[ai-diet-health-shortcut-v1.2.2.shortcut](https://github.com/pinelliazz/ai-diet-health-shortcut/releases/download/v1.2.2/ai-diet-health-shortcut-v1.2.2.shortcut) *（iPhone に取り込むとショートカット名は「**AI饮食记录**」になります）*
-- **🔒 公式 SHA-256 ハッシュ**：
-  ```text
-  9d189e91c4e24437ea05a60c144e1963440657f223bba23f132f56bc35657569
-  ```
-  Mac では `shasum -a 256 'ai-diet-health-shortcut-v1.2.2.shortcut'` で [release-manifest.json](release-manifest.json) の記載値と一致するか検証できます。
+- **📦 公式 Release ページ**: [GitHub Release `v1.2.2`](https://github.com/pinelliazz/ai-diet-health-shortcut/releases/tag/v1.2.2)
+- **🔒 検証済み SHA-256**: `9d189e91c4e24437ea05a60c144e1963440657f223bba23f132f56bc35657569`
+- 詳しいインポート手順と初回権限については、下の「[手動インストールと初回権限の詳細](#52-手動インストールと初回権限の詳細)」をご覧ください。
 
 ---
 
-## 4. iPhone へのインストールと安全なプレビュー試用
+## 2. 3 ステップ クイックスタート
 
-### 4.1 インストール手順
-1. iPhone の Safari で上の **GitHub Release ページ** または **直接リンク**（[ai-diet-health-shortcut-v1.2.2.shortcut](https://github.com/pinelliazz/ai-diet-health-shortcut/releases/download/v1.2.2/ai-diet-health-shortcut-v1.2.2.shortcut)）を開いてダウンロードします（プレビューが表示された場合は「ダウンロード」を選択してください）。Mac でダウンロードして AirDrop で送ることもできます。
-2. 「ファイル」App または AirDrop の案内からファイルを開き、「**ショートカットを追加**」をタップします。
-3. ホーム画面、コントロールセンター、またはアクションボタンに登録しておくと、コピー後 1 タップで起動できます。
+1. **導入＆安全プレビュー（30 秒）**: iPhone に「**AI饮食记录**」を追加し、まず [書き込みゼロの `dry_run` テスト](#ステップ-2まずは書き込みゼロのプレビューを試す) を実行します（Apple ヘルスケアには一切保存されません）。
+2. **AI アシスタントを設定**: 下の [クイック設定](#クイック設定どのチャットでもすぐ開始)、[永続設定](#永続設定毎日の記録におすすめ)、または [オフライン代替](#オフライン代替ai-が-github-リンクを開けない場合) から選びます。
+3. **撮影・コピー・確定**: 食事の写真や説明を AI に送る → 返ってきた栄養 JSON をコピー → iPhone の「**AI饮食记录**」をタップ → 確認して書き込みを確定。
 
-### 4.2 まずはゼロ書き込みプレビューで確認
-下の合成テスト用 JSON（`"dry_run": true` を含む）をコピーし、「ショートカット」App から「**AI饮食记录**」を実行してください：
+---
+
+## 3. 実際の使用イメージ
+
+```text
+[1. 食事の写真・テキストを送る]  ──►  [2. AI がカロリーと三大栄養素を推定]
+                                               │
+                                 （コピーして「AI饮食记录」を実行）
+                                               ▼
+[4. Apple ヘルスケアに保存]     ◄──  [3. 内容を確認して書き込みを確定]
+```
+
+> **🎬 実機 iPhone デモ動画・GIF 枠（準備中）**  
+> プライバシー情報を含まないテスト用データを使い、食事写真 → コピー → プレビュー確認 → Apple ヘルスケア反映までの実機操作 GIF／動画を後日ここへ掲載予定です。*（架空やシミュレーションの画面は掲載しません。）*
+
+---
+
+## 4. 主な機能
+
+- 📸 **写真または文章で食事を伝えるだけ** — 食材リストを一つずつ検索する手間を省けます。
+- 🔥 **4 つの主要栄養指標を記録**: 摂取エネルギー（`kcal`）、タンパク質（`g`）、炭水化物（`g`）、総脂質（`g`）。
+- 🍎 **Apple ヘルスケアへ直接書き込み**: `v1.2.2` は iPhone 実機にてプレビュー・書き込み・重複スキップの動作確認済みです。
+- 📅 **1 日まとめ入力＆過去日の補完に対応**: 1 回で最大 50 食まで一括登録でき、`YYYY-MM-DD` の指定だけで過去日も正確に補えます。
+- 🛡️ **重複インポート防止＆中断リカバリ**: 食事ごとにローカル台帳を保存し、同じ食事の再実行を自動スキップ。途中中断時も安全に再開できます。
+- 🔓 **無料・オープンソース・サーバー不要**: ショートカット本体は外部通信も Apple ヘルスケア読み取りも一切行いません。
+- 🤖 **主要 AI に対応**: ChatGPT・Gemini・Claude など JSON を出力できる AI ならどれでも使えます。
+
+---
+
+## 5. AI 設定・手動インストール・中国語 UI 対照表・FAQ
+
+### 5.1 AI アシスタントの 3 つの設定方法
+
+#### クイック設定（どのチャットでもすぐ開始）
+ChatGPT・Gemini・Claude に次の文を貼り付けてください：
+
+```text
+https://raw.githubusercontent.com/pinelliazz/ai-diet-health-shortcut/main/docs/instructions/PROJECT_INSTRUCTIONS.ja.md と https://raw.githubusercontent.com/pinelliazz/ai-diet-health-shortcut/main/NUTRITION_PROTOCOL.en.md を読み、これから私が送る食事の写真や説明に対してルールどおりに JSON を生成してください。
+```
+
+> **ご注意**: 多くの AI アプリでは、通常のチャットスレッドは新しい会話へ指示を引き継ぎません。毎日の記録には下の「永続設定」をおすすめします。
+
+#### 永続設定（毎日の記録におすすめ）
+**ChatGPT プロジェクト**・**Gemini Gem**・**Claude プロジェクト**を使う場合：
+1. [docs/instructions/PROJECT_INSTRUCTIONS.ja.md](docs/instructions/PROJECT_INSTRUCTIONS.ja.md) を開き、プロンプト部分をプロジェクト／カスタム指示に貼り付けます。
+2. [NUTRITION_PROTOCOL.en.md](NUTRITION_PROTOCOL.en.md)（原文中国語: [NUTRITION_PROTOCOL.md](NUTRITION_PROTOCOL.md)）をプロジェクトの参照ファイルとして添付します。
+3. 以後はその専用スペースに写真を送るだけで、ルールと ID 形式が一貫して保たれます。
+
+#### オフライン代替（AI が GitHub リンクを開けない場合）
+お使いの AI が外部 URL を読み込めない場合は、下を開いてそのままコピーして貼り付けてください：
+
+<details>
+<summary><b>クリックして完全版オフライン手順をコピー（日本語）</b></summary>
+
+```text
+私が実際に食べた食事内容に基づき、iPhone ショートカット「AI饮食记录」用の JSON を生成してください。以下のルールを厳守してください。
+
+日付ルール
+- 私が指定した現地のカレンダー日付を基準にしてください（同じ会話内で確定している日付がその食事にも当てはまる場合は再利用可能です）。「今日」「昨日」とだけ述べており確実な現地日付の根拠がない場合は、先に YYYY-MM-DD を確認してください。複数日のまとめでは各食事ごとの元の暦日を保持してください。
+- デフォルトでは YYYY-MM-DD のみを出力してください。タイムゾーン付きの完全な ISO 8601 タイムスタンプを出力するのは、私が明確な時刻とタイムゾーンを伝えた場合のみです。不明な食事時刻は推測しないでください。
+
+栄養素の推定ルール
+- 実際に食べた食事のみを記録してください。すでに Apple ヘルスケアや他のアプリで手動登録済みの食事は除外してください。
+- 摂取エネルギー calories (kcal)、タンパク質 protein (g)、炭水化物 carbs (g)、総脂質 fat (g) を出力してください。食材と量から妥当に推定し、数値に大きく影響する不明点があれば簡潔に指摘してください。推定に十分な情報がない場合は先に質問してください。0 は根拠がある場合のみ使用してください。
+- 4 項目はすべて有限の非負 JSON 数値とし、1 レコード内の合計は必ず 0 より大きくしてください。上限は calories: 10000、protein: 500、carbs: 1500、fat: 500 です。
+
+出力形式ルール
+- 先に短い要約を示し、続けてコピーしやすい 1 つの JSON コードブロックを出力してください。トップレベルは整数 "version": 1 と 1〜50 件の "records" 配列（食事ごとに分割）で構成してください。
+- 各レコードの必須キーは id, datetime, calories, protein, carbs, fat です。表示用ラベルとして任意で meal と food を追加できます。キー名と単位は変更しないでください。
+- 同じ食事を再計算する場合は同じ id を維持してください。新規作成時は YYYYMMDD-<meal_slug>-<2桁連番>（例: 20250115-lunch-01）を使用し、<meal_slug> は breakfast, lunch, dinner, snack, supper, drink のいずれかにしてください。同一バッチ内で ID は重複させないでください。
+- 通常の記録時は dry_run と debug_timing を省略してください。私がプレビュー試用を求めた場合のみ、トップレベルに "dry_run": true を付けてください。
+- JSON 出力後、iPhone 上で内容を確認して書き込みを実行するよう案内してください。私から実行完了の報告がない限り、「Apple ヘルスケアに書き込み済み」と断定しないでください。
+```
+
+</details>
+
+---
+
+### 5.2 手動インストールと初回権限の詳細
+
+#### ステップ 1：iPhone への取り込み
+1. iPhone の **Safari** で [ai-diet-health-shortcut-v1.2.2.shortcut](https://github.com/pinelliazz/ai-diet-health-shortcut/releases/download/v1.2.2/ai-diet-health-shortcut-v1.2.2.shortcut) を開いてダウンロードします（Mac にダウンロードして AirDrop で iPhone へ送ることも可能です）。
+2. *（任意・Mac での確認）* `shasum -a 256 ai-diet-health-shortcut-v1.2.2.shortcut` を実行し、`9d189e91c4e24437ea05a60c144e1963440657f223bba23f132f56bc35657569` と一致することを確認します。
+3. ファイルをタップして「**ショートカットを追加**」を選びます（名前は「**AI饮食记录**」になります。ホーム画面やアクションボタンへの配置も便利です）。
+4. **旧バージョンから更新する場合**：ファイル App 内の `Shortcuts/AI饮食记录/records/` フォルダは削除しないでください。履歴台帳を残すことで重複防止が維持されます。
+
+#### ステップ 2：まずは書き込みゼロのプレビューを試す
+下のテスト用 JSON をコピーして「**AI饮食记录**」をタップしてください：
 
 ```json
 {
@@ -101,114 +160,107 @@
 }
 ```
 
-1. クリップボードからのペースト許可を求められたら「許可」を選びます。
-2. 日付と 4 つの栄養値が表示されたら「**完成预览**」（プレビュー完了）をタップします。「**预览完成**」と表示されれば、**Apple ヘルスケアにも台帳にも一切書き込まれずに**テスト完了です。
+クリップボード貼り付けの確認が出たら許可し、数値を確かめたら「**完成预览**」（プレビュー完了）をタップします。「**预览完成**」と表示されれば、Apple ヘルスケアや台帳を一切変更せずに完了です。
+
+#### ステップ 3：初回の実記録と権限ダイアログ
+初めて実際の食事を書き込み、「**确认写入 Apple 健康**」を押したときだけ：
+- 「ファイル」App（`Shortcuts/AI饮食记录/records/`）への保存確認が 1 回表示されます；
+- Apple ヘルスケアの 4 項目（摂取エネルギー・タンパク質・炭水化物・総脂質）について、**項目ごとに初回書き込み権限**の確認が表示されます。一度許可すれば次回以降はスムーズに動きます。
 
 ---
 
-## 5. AI アシスタント設定
+### 5.3 中国語ショートカット UI 対照表（`v1.2.2`）
 
-**ChatGPT・Gemini・Claude** など、システム指示に対応した AI サービスで利用できます：
+ショートカット本体の多言語化が完了するまでは、iPhone の画面（「**AI饮食记录**」）に表示されるボタンをこちらで確認できます：
 
-1. [docs/instructions/PROJECT_INSTRUCTIONS.ja.md](docs/instructions/PROJECT_INSTRUCTIONS.ja.md) を開き、プロンプト全体をコピーします。
-2. お使いの AI アシスタントのカスタム指示や専用プロジェクト（ChatGPT Projects / Gemini Gems 等）に貼り付けます。
-3. 参照ファイルを添付できる場合は、[NUTRITION_PROTOCOL.en.md](NUTRITION_PROTOCOL.en.md)（原文仕様：[NUTRITION_PROTOCOL.md](NUTRITION_PROTOCOL.md)）もあわせて登録すると安定します。
-
----
-
-## 6. 日常の記録フローと中国語 UI 対照表
-
-> **現在の画面言語について**：`v1.2.2` のショートカット操作メニューおよびメッセージ表示は **簡体字中国語** のままです（UI 自体の多言語化は [i18n ロードマップ](https://github.com/pinelliazz/ai-diet-health-shortcut/issues?q=is%3Aissue+is%3Aopen+label%3Ai18n) にて計画中です）。操作時は以下の対照表をご参照ください。
-
-### 毎日の使い方
-1. **AI に送る**：食事の写真や説明を送信します（過去日の場合は現地の日付も添えてください）。
-2. **JSON をコピー**：AI が出力した JSON コードブロックをコピーします（通常時は `dry_run` と `debug_timing` を含めません）。
-3. **ショートカットを実行**：iPhone 上で「**AI饮食记录**」をタップします。1 食単位・1 日分まとめ（最大 50 件）・`YYYY-MM-DD` 形式の日付のみ指定に対応しています。
-4. **確認して書き込み**：日付と合計値を確認し（必要に応じて「**查看明细**」で各食の内訳を表示）、「**确认写入 Apple 健康**」をタップします。
-5. **初回アクセス許可**：初回本書き込み時に、「ファイル」への台帳保存許可および 4 つの「Apple ヘルスケア」項目の許可ダイアログが表示されます（一度許可すれば次回以降は原則不要です）。
-
-### 中国語メニュー対照表（`v1.2.2`）
-
-| iPhone 画面の表示（中国語） | 日本語の意味 | 表示タイミング |
+| 画面表示（中国語） | 日本語の意味 | 表示される場面 |
 |---|---|---|
-| `确认写入 Apple 健康` | **Apple ヘルスケアへ書き込みを確定** | メイン確認メニュー |
-| `查看明细` | **詳細を確認** | 食事ごとの内訳をスクロール表示 |
+| `确认写入 Apple 健康` | **Apple ヘルスケアへ書き込みを確定** | メイン確認メニュー（書き込み＋台帳保存） |
+| `查看明细` | **詳細を見る** | 食事ごとの内訳をスクロール表示 |
 | `取消` | **キャンセル** | 何も書き込まず終了 |
-| `完成预览` | **プレビューを完了** | `dry_run: true` 時に書き込みなしで終了 |
-| `预览完成` | **プレビュー完了** | プレビュー終了通知 |
-| `无需写入（已跳过或阻止）` | **書き込み不要（スキップまたはブロック）** | すべて重複済み・競合・破損時 |
-| `饮食记录完成` | **食事記録完了** | ヘルスケア書き込み後の結果画面 |
-| `查看完整结果` / `完成` | **全結果を表示** / **完了** | 4 件以上のバッチ処理後のメニュー |
-| `待确认` | **要確認**（WAL `pending` 状態） | ヘルスケア書き込み直前に一時記録された状態 |
-| `稍后处理` | **後で対処** | 復旧メニュー：`pending` を上書きせず安全に中断 |
-| `待确认项已写，只补其余` | **要確認項目は記録済み・残りのみ追記** | ヘルスケアアプリで書き込み済みを確認した場合 |
-| `待确认项未写，一起补写` | **要確認項目は未記録・まとめて再書き込み** | ヘルスケアアプリで未書き込みを確認した場合 |
+| `完成预览` | **プレビューを終了** | `dry_run: true` を書き込みゼロで終了 |
+| `预览完成` | **プレビュー完了** | テスト完了時の案内 |
+| `无需写入（已跳过或阻止）` | **書き込み不要（スキップまたはブロック）** | 重複データ・競合・破損で除外された場合 |
+| `饮食记录完成` | **食事記録完了** | 書き込み正常終了後のサマリー |
+| `查看完整结果` / `完成` | **全結果を見る** / **完了** | 4 件以上の一括登録後の終了メニュー |
+| `待确认` | **確認待ち**（`pending` WAL 状態） | 書き込み直前に記録される中間状態 |
+| `稍后处理` | **あとで処理する** | 中断リカバリ時に状態を変えず一旦停止 |
+| `待确认项已写，只补其余` | **確認待ち項目は保存済み・残りだけ補完** | ヘルスケア側で確認済みのとき選択 |
+| `待确认项未写，一起补写` | **確認待ち項目は未保存・まとめて再書き込み** | ヘルスケア側に未反映のとき選択 |
 
 ---
 
-## 7. よくある質問（FAQ）
+### 5.4 よくある質問（FAQ）
 
 <details>
-<summary><b>Q1：ヘルスケア権限画面に「読み取り」と「書き込み」の両方が表示されるのはなぜですか？</b></summary>
+<summary><b>初回に項目ごとの確認が何度も出て、さらに「読み取り」スイッチが表示されるのはなぜですか？</b></summary>
 
-iOS「ショートカット」が HealthKit 項目を扱う際にシステム標準で両方のトグルを表示する仕様によるものです。[source/AI饮食记录.xml](source/AI饮食记录.xml) 内には**ヘルスケアデータの読み取りアクションは一切含まれていません**。
+iOS ショートカットでは、初めて書き込む HealthKit データ型ごとにシステムが初回許可を求め、標準仕様として「読み取り」「書き込み」の両方のトグルが表示されます。実際のソース [source/AI饮食记录.xml](source/AI饮食记录.xml) には **Apple ヘルスケアの読み取りアクションは一切含まれていません**（自動テストで禁止検証済み）。
 
 </details>
 
 <details>
-<summary><b>Q2：ファイル保存の許可画面にコピーした JSON 原文が表示されることがあります。</b></summary>
+<summary><b>同じ食事をうっかり 2 回取り込んでしまったらどうなりますか？</b></summary>
 
-クリップボード由来データの引き継ぎ元を示す iOS ショートカットの Content Attribution（出所表示）通知です。実際に `Shortcuts/AI饮食记录/records/<id>.json` へ保存されるのは台帳用 JSON（ID・日時・任意ラベル・フィンガープリント・書き込み状態）のみです。
-
-</details>
-
-<details>
-<summary><b>Q3：同じ食事を誤って 2 回実行するとカロリーが 2 倍になりますか？</b></summary>
-
-同じ `id`・日時・栄養値であれば台帳により**自動スキップ**され、2 倍にはなりません。同じ `id` で日時や数値が変わっている場合は競合としてブロックされます。  
-**注意**：本ショートカットはヘルスケアを読み取らないため、「ヘルスケア」App や他アプリで直接手入力した食事は台帳に存在しません。二重加算を防ぐため、手入力済みの食事は AI に再生成させないでください。
+`id`・日付・栄養数値が同じであれば「**AI饮食记录**」が自動スキップし、二重計上を防ぎます。同じ `id` で数値や日付が変わっている場合は競合として安全にブロックします。  
+**注意**：本ショートカットは Apple ヘルスケアを読み取らないため、ヘルスケアや他アプリで手動入力した食事は AI に除外を伝えてください。
 
 </details>
 
 <details>
-<summary><b>Q4：書き込み途中で画面ロックやエラーにより中断した場合はどうすればよいですか？</b></summary>
+<summary><b>間違えて登録した栄養数値をショートカットから消せますか？</b></summary>
 
-台帳ファイルは削除せず、同じ JSON でもう一度ショートカットを実行してください。復旧メニューで `待确认`（pending）と表示された項目について「ヘルスケア」App 内で実際の登録有無を確認し、状況に合わせて選択してください。
+いいえ。Apple ヘルスケアへの書き込みは累積であり、削除アクションはありません。誤って登録した場合は、**ヘルスケア App → ブラウズ → 栄養** から該当項目を開き、「**すべてのデータを表示**」から手動で削除してください。
+
+</details>
+
+<details>
+<summary><b>書き込み途中でショートカットが落ちたり中断されたりした場合は？</b></summary>
+
+ローカル台帳は**削除せず**、同じ JSON でもう一度「**AI饮食记录**」を実行してください。まずヘルスケア App 内で「`待确认`」状態の項目が保存されているか確認し、「`待确认项已写，只补其余`」または「`待确认项未写，一起补写`」、判断できないときは「`稍后处理`」を選びます。
+
+</details>
+
+<details>
+<summary><b>初回ファイル保存の許可画面に、貼り付けた JSON テキストが表示されたのはなぜですか？</b></summary>
+
+クリップボード由来のデータを保存するとき、iOS の Content Attribution（出典表示）仕様により初回のみ入力元が表示されます。実際に保存されるのは `Shortcuts/AI饮食记录/records/<id>.json` の構造化台帳のみです。
 
 </details>
 
 ---
 
-## 8. プライバシー保護と既知の制限
+## 6. プライバシー・セキュリティ・既知の制限
 
-データ処理の境界は次の 3 層に分かれます：
+3 つのデータ境界を分けて理解してください：
 
-1. **AI アシスタント側**：あなたが送信した食事写真・テキストは、選択した AI サービス（ChatGPT / Gemini 等）の規約・プライバシーポリシーに従って処理されます。
-2. **本ショートカット本体**：JSON 取得後の検証・台帳照合・Apple ヘルスケア登録はすべて iPhone 端末内で完結し、**ネットワーク通信およびヘルスケア読み取りは一切行いません**。
-3. **ファイル保存・同期**：台帳は「ファイル」App 内の `Shortcuts/AI饮食记录/records/` に保存されます。端末で iCloud Drive 等や Apple ヘルスケアの同期を有効にしている場合、OS・ファイルプロバイダ側の設定に従って同期されます。
+1. **利用する AI サービス**: ChatGPT・Gemini・Claude などに送信する食事写真・文章は、各 AI 事業者の利用規約とプライバシーポリシーに従って処理されます。
+2. **本ショートカット（`AI饮食记录`）**: iPhone ローカルのみで完結し、**外部通信ゼロ・Apple ヘルスケア読み取りゼロ**で、あなたの確定操作後に 4 項目のみを書き込みます。
+3. **ローカルファイルと同期**: 台帳は「ファイル」App の `Shortcuts/AI饮食记录/records/` に保存されます。端末で iCloud Drive やヘルスケアの iCloud 同期を有効にしている場合は、ご自身の Apple アカウント設定に従って同期されます。
 
-同時実行時のごく短い競合ウィンドウや重複スキップ文言の改善予定など、技術上の制約は [KNOWN_LIMITATIONS_AND_CHECKLIST.md](KNOWN_LIMITATIONS_AND_CHECKLIST.md) をご覧ください。
-
----
-
-## 9. 技術構成・開発ガイド・ライセンス・謝辞
-
-- **主要ファイル**：
-  - [source/build_shortcut.py](source/build_shortcut.py) / [source/AI饮食记录.xml](source/AI饮食记录.xml)：クリーンルーム実装のジェネレータと未署名 Plist XML
-  - [tests/](tests/)：静的構造監査・`WorkflowKit` デシリアライズ・WAL / 復旧 / 競合を検証する 45 件の自動テスト
-  - [NUTRITION_PROTOCOL.en.md](NUTRITION_PROTOCOL.en.md) / [NUTRITION_PROTOCOL.md](NUTRITION_PROTOCOL.md)：英中バイリンガル JSON `version: 1` 仕様書
-  - [CHANGELOG.md](CHANGELOG.md) ・ [AGENTS.md](AGENTS.md) ・ [CONTRIBUTING.md](CONTRIBUTING.md) ・ [release-manifest.json](release-manifest.json)
-- **ライセンス**：[MIT License](LICENSE)
-- **謝辞**：
-  - Federico Viticci / MacStories 氏による [Shortcuts Playground](https://github.com/viticci/shortcuts-playground-plugin)（MIT License）：Plist 規約と静的バリデーション・署名ツールの参考にさせていただきました。
-  - PrajwalSood 氏による [OpenNutriSync](https://github.com/PrajwalSood/OpenNutriSync)（GPL-2.0 License）：ショートカットにおける HealthKit および URL スキーム連携パターンの参考にさせていただきました（本リポジトリに同プロジェクトのソースやショートカットファイルは含まれていません）。
+**既知の制限（`v1.2.2`）**: ショートカット本体の画面文言は現在簡体字中国語です。重複スキップ時の案内文の改善（Issue `#7`）を予定しています。詳しくは [KNOWN_LIMITATIONS_AND_CHECKLIST.md](KNOWN_LIMITATIONS_AND_CHECKLIST.md) をご覧ください。
 
 ---
 
-## 10. コントリビューション歓迎（Contributors Welcome）
+## 7. コミュニティへの参加と技術ドキュメント
 
-世界中のユーザー・開発者の皆様からのご参加をお待ちしています！
+翻訳チェック、実機 iOS ロケール検証、重複通知メッセージの改善、ショートカット本体 UI の多言語化など、あらゆる言語・立場からの貢献を歓迎しています。
 
-- 🌍 **多言語対応ロードマップ**：ドキュメントと AI 指示は 6 言語に対応済みで、次のステップとしてショートカット UI 自体の多言語化（日本語を含む）を計画しています。ぜひ [i18n Issues](https://github.com/pinelliazz/ai-diet-health-shortcut/issues?q=is%3Aissue+is%3Aopen+label%3Ai18n) をご覧ください。
-- 🌱 **初めての方でも参加しやすいタスク**：各言語ドキュメントの自然な表現レビュー、初回導入ガイドの改善、重複スキップ文言の改善、各種 iOS バージョン・言語環境でのフィードバックなどは [good first issues](https://github.com/pinelliazz/ai-diet-health-shortcut/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) にまとめています。
-- 📖 **ガイドライン**：Issue の引き受け手順、テスト実行方法、合成データおよびプライバシー厳守ルールについては [CONTRIBUTING.md](CONTRIBUTING.md) をご確認ください。
+- 🌍 **多言語 UI ロードマップ**: [i18n Issues 一覧](https://github.com/pinelliazz/ai-diet-health-shortcut/issues?q=is%3Aissue+is%3Aopen+label%3Ai18n)
+- 🌱 **初心者向け Issue**: [Good First Issues](https://github.com/pinelliazz/ai-diet-health-shortcut/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+- 🤝 **コントリビュート・プライバシー規約**: [CONTRIBUTING.md](CONTRIBUTING.md)
+
+<details>
+<summary><b>開発者・AI Agent 向け技術リファレンス（ソース・プロトコル・テスト・ライセンス）</b></summary>
+
+- **AI 向けインデックス＆導入ガイド**: [llms.txt](llms.txt) · [docs/INSTALL_WITH_AI.md](docs/INSTALL_WITH_AI.md)
+- **通信プロトコル**: [NUTRITION_PROTOCOL.en.md](NUTRITION_PROTOCOL.en.md) · [NUTRITION_PROTOCOL.md](NUTRITION_PROTOCOL.md)
+- **ソース・ジェネレータ**: [source/build_shortcut.py](source/build_shortcut.py) · [source/AI饮食记录.xml](source/AI饮食记录.xml)
+- **オフライン自動テスト（45 件）**: [tests/](tests/)
+- **リリース検証・規約**: [release-manifest.json](release-manifest.json) · [CHANGELOG.md](CHANGELOG.md) · [AGENTS.md](AGENTS.md)
+- **ライセンス**: [MIT License](LICENSE)
+- **サードパーティ謝辞**:
+  - Federico Viticci / MacStories — [Shortcuts Playground](https://github.com/viticci/shortcuts-playground-plugin)（MIT License）
+  - PrajwalSood — [OpenNutriSync](https://github.com/PrajwalSood/OpenNutriSync)（GPL-2.0 License、設計パターンの参照のみ。コードやショートカット成果物は一切複製していません）
+
+</details>
