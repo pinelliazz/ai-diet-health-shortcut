@@ -8,6 +8,9 @@
 [![Apple Health](https://img.shields.io/badge/Integration-Apple%20Health-FF2D55)](https://www.apple.com/ios/health/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
+> [!WARNING]
+> **临时使用提醒（`v1.2.2`）**：已确认 `v1.2.2` 在**补录历史日期餐食**时会将 Apple 健康样本误写入**运行当天**（详见 [Issue #11](https://github.com/pinelliazz/ai-diet-health-shortcut/issues/11)）。在修复补丁 `v1.2.3` 完成真机验收并发布前，请**暂停使用历史日期补录功能**；**记录当天饮食不受影响**。
+
 **想减脂或控制营养摄入，却嫌每天记录热量太麻烦？**
 
 拍一张照片或打字说一下吃了什么，让 ChatGPT、Gemini 或 Claude 估算热量与三大营养素，再通过免费开源的 iPhone 快捷指令一键写入 **Apple 健康**。

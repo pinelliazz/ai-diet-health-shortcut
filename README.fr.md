@@ -8,6 +8,9 @@
 [![Apple Health](https://img.shields.io/badge/Integration-Apple%20Health-FF2D55)](https://www.apple.com/ios/health/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
+> [!WARNING]
+> **Avis temporaire (`v1.2.2`)** : Un bug confirmé dans la version `v1.2.2` enregistre les **rattrapages de repas passés** sous la **date du jour** dans Apple Santé ([Issue #11](https://github.com/pinelliazz/ai-diet-health-shortcut/issues/11)). Merci de **suspendre temporairement l’import de jours passés** jusqu’à la sortie du correctif `v1.2.3`. **La saisie du jour même n’est pas affectée.**
+
 **Vous voulez perdre du poids ou suivre vos macros, mais compter chaque calorie au quotidien vous fatigue ?**
 
 Prenez une photo ou décrivez brièvement votre repas. Laissez ChatGPT, Gemini ou Claude estimer **calories, protéines, glucides et lipides**, puis enregistrez-les directement dans **Apple Santé** grâce à un raccourci iPhone gratuit et open source.

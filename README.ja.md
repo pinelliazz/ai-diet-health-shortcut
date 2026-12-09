@@ -8,6 +8,9 @@
 [![Apple Health](https://img.shields.io/badge/Integration-Apple%20Health-FF2D55)](https://www.apple.com/ios/health/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
+> [!WARNING]
+> **一時的なご注意（`v1.2.2`）**：`v1.2.2` において**過去日の食事の遡及記録（バックフィル）**を行うと、Apple ヘルスケアに**当日日付**で保存されてしまう不具合を確認しました（[Issue #11](https://github.com/pinelliazz/ai-diet-health-shortcut/issues/11)）。修正版 `v1.2.3` が公開されるまで**過去日の遡及記録は一時停止**してください。**当日の食事記録は影響を受けません。**
+
 **減量や体調管理のために食事を記録したいのに、毎日のカロリー計算が面倒になっていませんか？**
 
 食事の写真を撮るか食べたものを伝えるだけで、ChatGPT・Gemini・Claude がカロリーと三大栄養素を推定し、無料・オープンソースの iPhone ショートカットからそのまま **Apple ヘルスケア**へ記録できます。

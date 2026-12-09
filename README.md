@@ -8,6 +8,9 @@
 [![Apple Health](https://img.shields.io/badge/Integration-Apple%20Health-FF2D55)](https://www.apple.com/ios/health/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
+> [!WARNING]
+> **Temporary Notice for `v1.2.2` Users**: We confirmed a bug where **historical meal backfills** (past calendar dates) in `v1.2.2` are saved under **today's date** inside Apple Health ([Issue #11](https://github.com/pinelliazz/ai-diet-health-shortcut/issues/11)). Please **pause historical meal backfilling** until patch `v1.2.3` is verified and released. **Same-day meal logging is unaffected.**
+
 **Trying to lose weight or hit your macros, but tired of logging every single bite?**
 
 Snap a photo or type what you ate. Let ChatGPT, Gemini, or Claude estimate the nutrition, then log **calories, protein, carbs, and fat** straight into **Apple Health** with one free, open-source iPhone Shortcut.

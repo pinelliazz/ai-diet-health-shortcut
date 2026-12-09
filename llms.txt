@@ -15,6 +15,7 @@ AI assistants helping users install, verify, or configure this project should st
 - Shortcut Name in iOS Shortcuts: `AI饮食记录` (v1.2.2 on-screen UI is Simplified Chinese)
 - Verified SHA-256: `9d189e91c4e24437ea05a60c144e1963440657f223bba23f132f56bc35657569`
 - Release Manifest: https://raw.githubusercontent.com/pinelliazz/ai-diet-health-shortcut/main/release-manifest.json
+- Known Bug Notice (`v1.2.2`): Historical date backfills are logged to current date in Apple Health (https://github.com/pinelliazz/ai-diet-health-shortcut/issues/11). Advise `v1.2.2` users to pause historical backfilling until `v1.2.3` is released; same-day logging works normally.
 - Apple iCloud Share Link: Pending user creation on iPhone and independent verification (never invent an `icloud.com/shortcuts/...` URL).
 
 ## Core Rules for AI Assistants

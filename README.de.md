@@ -8,6 +8,9 @@
 [![Apple Health](https://img.shields.io/badge/Integration-Apple%20Health-FF2D55)](https://www.apple.com/ios/health/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
+> [!WARNING]
+> **Vorübergehender Hinweis (`v1.2.2`)**: Wir haben einen Fehler bestätigt, bei dem **Nachträge vergangener Tage** in `v1.2.2` in Apple Health unter dem **heutigen Datum** gespeichert werden ([Issue #11](https://github.com/pinelliazz/ai-diet-health-shortcut/issues/11)). Bitte **pausiere das Nachtragen vergangener Tage**, bis das Update `v1.2.3` veröffentlicht ist. **Mahlzeiten vom selben Tag sind nicht betroffen.**
+
 **Du möchtest abnehmen oder deine Makros im Blick behalten, aber das tägliche Kalorienzählen nervt?**
 
 Mach einfach ein Foto oder beschreibe kurz deine Mahlzeit. Lass ChatGPT, Gemini oder Claude **Kalorien, Eiweiß, Kohlenhydrate und Fett** schätzen und speichere die Werte mit einem kostenlosen Open-Source-iPhone-Kurzbefehl direkt in **Apple Health**.

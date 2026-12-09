@@ -2,6 +2,8 @@
 
 > **Target audience**: AI assistants (ChatGPT, Gemini, Claude, Codex, Antigravity, etc.) helping a user install and configure **AI Diet Health Shortcut** (`AI饮食记录`) on their iPhone.
 >
+> **Temporary Warning (`v1.2.2`)**: Historical meal backfilling (past dates) in `v1.2.2` is currently affected by a date-binding bug that saves Apple Health samples to today's date (see `https://github.com/pinelliazz/ai-diet-health-shortcut/issues/11`). Instruct `v1.2.2` users to **pause historical meal backfills** until `v1.2.3` is published; **same-day meal logging** is unaffected.
+>
 > Everyday users do **not** need Python, Git, CLI tools, servers, or paid diet-app subscriptions.
 
 ---

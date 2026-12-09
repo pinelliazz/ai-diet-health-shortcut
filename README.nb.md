@@ -8,6 +8,9 @@
 [![Apple Health](https://img.shields.io/badge/Integration-Apple%20Health-FF2D55)](https://www.apple.com/ios/health/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
+> [!WARNING]
+> **Midlertidig varsel (`v1.2.2`)**: Vi har bekreftet en feil i `v1.2.2` der **etterregistrering av tidligere dager** lagres under **dagens dato** i Apple Helse ([Issue #11](https://github.com/pinelliazz/ai-diet-health-shortcut/issues/11)). Vennligst **sett etterregistrering av tidligere dager på pause** til feilrettingen `v1.2.3` er publisert. **Registrering for samme dag er ikke berørt.**
+
 **Vil du gå ned i vekt eller holde oversikt over næringsinntaket, men er lei av å føre inn hver eneste matvare for hånd?**
 
 Ta et bilde eller beskriv kort hva du har spist. La ChatGPT, Gemini eller Claude estimere **kalorier, protein, karbohydrater og fett**, og logg tallene rett inn i **Apple Helse** med en gratis, åpen kildekode-snarvei for iPhone.
