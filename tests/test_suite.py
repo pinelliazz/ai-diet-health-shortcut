@@ -20,7 +20,10 @@ from zoneinfo import ZoneInfo
 
 PROJECT_DIR = Path(__file__).resolve().parents[1]
 XML_PATH = PROJECT_DIR / "source" / "AI饮食记录.xml"
-SIGNED_PATH = PROJECT_DIR / "AI饮食记录.shortcut"
+sys.path.insert(0, str(PROJECT_DIR / "source"))
+import build_shortcut  # noqa: E402
+
+SIGNED_PATH = PROJECT_DIR / build_shortcut.SIGNED_SHORTCUT_FILENAME
 RELEASE_MANIFEST_PATH = PROJECT_DIR / "release-manifest.json"
 FIXTURES_DIR = PROJECT_DIR / "tests" / "fixtures"
 
@@ -41,9 +44,6 @@ def find_validator_path() -> Path | None:
 
 
 VALIDATOR_PATH = find_validator_path()
-
-sys.path.insert(0, str(PROJECT_DIR / "source"))
-import build_shortcut  # noqa: E402
 
 
 def verify_utf16_token_strings(obj: Any, path: str = "") -> list[str]:
@@ -628,7 +628,8 @@ class TestShortcutStaticStructure(unittest.TestCase):
         self.actions = self.plist["WFWorkflowActions"]
 
     def test_metadata_and_signing_deliverable(self) -> None:
-        self.assertEqual(self.plist["WFWorkflowName"], "AI饮食记录")
+        self.assertEqual(self.plist["WFWorkflowName"], build_shortcut.SHORTCUT_DISPLAY_NAME)
+        self.assertEqual(SIGNED_PATH.stem, build_shortcut.SHORTCUT_DISPLAY_NAME)
         self.assertIn("ActionExtension", self.plist["WFWorkflowTypes"])
         self.assertEqual(
             self.plist["WFWorkflowInputContentItemClasses"],
@@ -640,6 +641,20 @@ class TestShortcutStaticStructure(unittest.TestCase):
         raw_signed = SIGNED_PATH.read_bytes()
         self.assertGreater(len(raw_signed), 20000)
         self.assertEqual(raw_signed[:4], b"AEA1")
+
+        # Keep ledger folder path unversioned across shortcut upgrades
+        ledger_paths = [
+            a["WFWorkflowActionParameters"].get("WFFilePath")
+            for a in self.actions
+            if a["WFWorkflowActionIdentifier"] == "is.workflow.actions.file.createfolder"
+        ]
+        self.assertEqual(ledger_paths, ["AI饮食记录/records"])
+        save_paths = [
+            a["WFWorkflowActionParameters"].get("WFFileDestinationPath")
+            for a in self.actions
+            if a["WFWorkflowActionIdentifier"] == "is.workflow.actions.documentpicker.save"
+        ]
+        self.assertTrue(save_paths and all(p == "AI饮食记录/records/" for p in save_paths))
 
     def test_generated_xml_matches_generator(self) -> None:
         uuid_re = re.compile(r"[0-9A-F]{8}(?:-[0-9A-F]{4}){3}-[0-9A-F]{12}")
@@ -664,6 +679,7 @@ class TestShortcutStaticStructure(unittest.TestCase):
 
     def test_release_manifest_hashes_match_signed_deliverable(self) -> None:
         manifest = json.loads(RELEASE_MANIFEST_PATH.read_text(encoding="utf-8"))
+        self.assertEqual(manifest["version"], build_shortcut.SHORTCUT_VERSION)
         self.assertRegex(manifest["version"], r"^\d+\.\d+\.\d+$")
         self.assertIn(manifest["status"], {"release_candidate", "release"})
         self.assertIn(manifest["ios_device_validation"], {"pending", "passed"})
@@ -836,8 +852,13 @@ class TestShortcutStaticStructure(unittest.TestCase):
             got_types.append((stype, unit))
             sdate = p.get("WFQuantitySampleDate")
             self.assertIsNotNone(sdate)
-            self.assertEqual(sdate["Value"]["Type"], "Variable")
-            self.assertEqual(sdate["Value"]["VariableName"], "Record Date")
+            self.assertEqual(sdate.get("WFSerializationType"), "WFTextTokenString")
+            val = sdate.get("Value", {})
+            self.assertEqual(val.get("string"), "\ufffc")
+            self.assertEqual(
+                val.get("attachmentsByRange"),
+                {"{0, 1}": {"Type": "Variable", "VariableName": "Record Date"}},
+            )
 
         self.assertEqual(
             got_types,
@@ -864,7 +885,7 @@ class TestShortcutStaticStructure(unittest.TestCase):
             for a in self.actions
             if a["WFWorkflowActionIdentifier"] == "is.workflow.actions.format.date"
         ]
-        self.assertEqual(len(fmt_actions), 3)
+        self.assertGreaterEqual(len(fmt_actions), 6)
         patterns: set[str] = set()
         for p in fmt_actions:
             self.assertEqual(p.get("WFDateFormatStyle"), "Custom")
@@ -876,7 +897,7 @@ class TestShortcutStaticStructure(unittest.TestCase):
 
         self.assertEqual(
             patterns,
-            {"HH:mm:ss", "yyyy-MM-dd", "yyyy-MM-dd'T'HH:mm:ssXXXXX"},
+            {"HH:mm:ss", "yyyy-MM-dd", "yyyy-MM-dd'T'HH:mm:ssXXXXX", "yyyy-MM-dd HH:mm:ss", "XXXXX"},
         )
 
     def test_confirmation_and_final_report_overflow_protection(self) -> None:
@@ -1011,6 +1032,8 @@ class TestShortcutStaticStructure(unittest.TestCase):
         NSPLS = objc.objc_getClass(b"NSPropertyListSerialization")
         WFQPS = objc.objc_getClass(b"WFQuantityParameterState")
         WFDSS = objc.objc_getClass(b"WFDateSubstitutableState")
+        WFDFP = objc.objc_getClass(b"WFDateFieldParameter")
+        WFDFPS = objc.objc_getClass(b"WFDateFieldParameterState")
 
         def to_ns(py_obj: Any) -> Any:
             raw = plistlib.dumps(py_obj, fmt=plistlib.FMT_BINARY)
@@ -1031,6 +1054,23 @@ class TestShortcutStaticStructure(unittest.TestCase):
             s = msg(ns_obj, "description")
             c = msg(s, "UTF8String", restype=ctypes.c_char_p)
             return c.decode("utf-8", errors="replace") if c else "nil"
+
+        date_param = msg(
+            msg(WFDFP, "alloc"),
+            "initWithDefinition:",
+            to_ns({"Key": "WFQuantitySampleDate"}),
+            argtypes=[ctypes.c_void_p],
+        )
+        self.assertTrue(date_param)
+        bad_attachment = msg(
+            msg(WFDFPS, "alloc"),
+            "initWithSerializedRepresentation:variableProvider:parameter:",
+            to_ns({"Value": {"Type": "Variable", "VariableName": "Record Date"}, "WFSerializationType": "WFTextTokenAttachment"}),
+            None,
+            date_param,
+            argtypes=[ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p],
+        )
+        self.assertFalse(bad_attachment, "WFTextTokenAttachment must remain invalid on WFDateFieldParameterState (v1.2.2 regression)")
 
         health_logs = [
             a["WFWorkflowActionParameters"]
@@ -1060,13 +1100,26 @@ class TestShortcutStaticStructure(unittest.TestCase):
                 "initWithSerializedRepresentation:variableProvider:parameter:",
                 to_ns(p["WFQuantitySampleDate"]),
                 None,
-                None,
+                date_param,
                 argtypes=[ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p],
             )
             self.assertTrue(d_state)
             d_vars_desc = desc(msg(d_state, "containedVariables"))
             self.assertIn("WFUserDefinedVariable", d_vars_desc)
             self.assertIn("Record Date", d_vars_desc)
+
+            df_state = msg(
+                msg(WFDFPS, "alloc"),
+                "initWithSerializedRepresentation:variableProvider:parameter:",
+                to_ns(p["WFQuantitySampleDate"]),
+                None,
+                date_param,
+                argtypes=[ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p],
+            )
+            self.assertTrue(df_state, "WFQuantitySampleDate failed WFDateFieldParameterState deserialization")
+            df_vars_desc = desc(msg(df_state, "containedVariables"))
+            self.assertIn("WFUserDefinedVariable", df_vars_desc)
+            self.assertIn("Record Date", df_vars_desc)
 
 
 class TestScenariosAndV12Features(unittest.TestCase):

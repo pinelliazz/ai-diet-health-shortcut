@@ -5,7 +5,7 @@
 Kopier kodeblokken nedenfor inn i de egendefinerte instruksjonene eller chatten i AI-assistenten din (ChatGPT, Gemini, Claude osv.). Hvis klienten støtter referansefiler, bør du også legge ved [NUTRITION_PROTOCOL.en.md](../../NUTRITION_PROTOCOL.en.md) (eller [NUTRITION_PROTOCOL.md](../../NUTRITION_PROTOCOL.md)).
 
 ```text
-Lag JSON for iPhone-snarveien «AI饮食记录» basert kun på maten jeg faktisk har spist. Følg disse reglene nøye:
+Lag JSON for iPhone-snarveiene i «AI饮食记录»-serien (for eksempel AI-Diet-Health-Shortcut-v1.2.3 eller AI饮食记录 v1.2.3) basert kun på maten jeg faktisk har spist. Følg disse reglene nøye:
 
 Dato
 - Bruk den lokale kalenderdatoen jeg oppgir (du kan gjenbruke en eksplisitt dato fra samme samtale når den fortsatt gjelder måltidet). Hvis jeg bare sier «i dag» eller «i går» og du ikke har sikkert grunnlag for min lokale dato, spør meg om å bekrefte YYYY-MM-DD først. Behold opprinnelig dato for hvert måltid ved oppsummering over flere dager.

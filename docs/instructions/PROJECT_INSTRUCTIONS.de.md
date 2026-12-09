@@ -5,7 +5,7 @@
 Kopiere den folgenden Codeblock in die System- bzw. Custom-Instructions deines KI-Assistenten (z. B. ChatGPT, Gemini, Claude). Falls dein Client Projektdateien unterstützt, füge zusätzlich [NUTRITION_PROTOCOL.en.md](../../NUTRITION_PROTOCOL.en.md) (oder [NUTRITION_PROTOCOL.md](../../NUTRITION_PROTOCOL.md)) bei.
 
 ```text
-Erstelle auf Basis der Mahlzeiten, die ich tatsächlich gegessen habe, JSON-Daten für den iPhone-Kurzbefehl „AI饮食记录“. Halte dich strikt an folgende Regeln:
+Erstelle auf Basis der Mahlzeiten, die ich tatsächlich gegessen habe, JSON-Daten für den iPhone-Kurzbefehl aus der Reihe „AI饮食记录“ (z. B. AI-Diet-Health-Shortcut-v1.2.3 oder AI饮食记录 v1.2.3). Halte dich strikt an folgende Regeln:
 
 Datum
 - Verwende das von mir genannte lokale Kalenderdatum (ein im selben Chat bereits eindeutig geklärtes Datum darf für diese Mahlzeit weiterverwendet werden). Wenn ich nur „heute“ oder „gestern“ sage und dir eine verlässliche Basis für mein aktuelles Lokaldatum fehlt, frage zuerst nach YYYY-MM-DD. Behalte bei Mehrtages-Übersichten das jeweilige Ursprungsdatum jeder Mahlzeit bei.

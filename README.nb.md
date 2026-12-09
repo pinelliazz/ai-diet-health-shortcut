@@ -2,14 +2,11 @@
 
 # 🍎 AI-kostholdslogg
 
-[![Release](https://img.shields.io/badge/Release-v1.2.2-brightgreen)](https://github.com/pinelliazz/ai-diet-health-shortcut/releases/tag/v1.2.2)
+[![Release](https://img.shields.io/badge/Release-v1.2.3-brightgreen)](https://github.com/pinelliazz/ai-diet-health-shortcut/releases/tag/v1.2.3)
 [![Install with AI](https://img.shields.io/badge/Install%20with%20AI-Guide-blueviolet)](docs/INSTALL_WITH_AI.md)
 [![Platform](https://img.shields.io/badge/Platform-iOS%20Shortcuts-007AFF)](https://support.apple.com/guide/shortcuts/welcome/ios)
 [![Apple Health](https://img.shields.io/badge/Integration-Apple%20Health-FF2D55)](https://www.apple.com/ios/health/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-
-> [!WARNING]
-> **Midlertidig varsel (`v1.2.2`)**: Vi har bekreftet en feil i `v1.2.2` der **etterregistrering av tidligere dager** lagres under **dagens dato** i Apple Helse ([Issue #11](https://github.com/pinelliazz/ai-diet-health-shortcut/issues/11)). Vennligst **sett etterregistrering av tidligere dager på pause** til feilrettingen `v1.2.3` er publisert. **Registrering for samme dag er ikke berørt.**
 
 **Vil du gå ned i vekt eller holde oversikt over næringsinntaket, men er lei av å føre inn hver eneste matvare for hånd?**
 
@@ -18,7 +15,7 @@ Ta et bilde eller beskriv kort hva du har spist. La ChatGPT, Gemini eller Claude
 Ingen tungvint søking i matvaretabeller, ingen manuell regning og ingen ekstra abonnementer.
 
 > **Merknad om ærlighet og nøyaktighet**: Næringsverdiene er AI-estimater, ikke laboratoriemålinger, og verktøyet gir **ingen garantier for vektnedgang eller helseeffekt**. Du kontrollerer og bekrefter alltid verdiene selv på iPhone før noe lagres. Snarveien er gratis og åpen kildekode (din valgte AI-tjeneste kan ha egne priser eller grenser).  
-> **Språk i snarveien (`v1.2.2`)**: Menyene inne i selve iPhone-snarveien er foreløpig på **forenklet kinesisk** (`AI饮食记录`). Bruk [oversettelsestabellen nedenfor](#53-oversettelsestabell-for-kinesisk-snarvei-ui-v122), eller bidra til oversettelse i vår [i18n-plan](https://github.com/pinelliazz/ai-diet-health-shortcut/issues?q=is%3Aissue+is%3Aopen+label%3Ai18n).
+> **Språk i snarveien (`v1.2.3`)**: Menyene inne i selve iPhone-snarveien er foreløpig på **forenklet kinesisk**. Bruk [oversettelsestabellen nedenfor](#53-oversettelsestabell-for-kinesisk-snarvei-ui-v123), eller bidra til oversettelse i vår [i18n-plan](https://github.com/pinelliazz/ai-diet-health-shortcut/issues?q=is%3Aissue+is%3Aopen+label%3Ai18n).
 
 ---
 
@@ -28,8 +25,9 @@ Vanlige iPhone-brukere trenger **ikke** Python, Git eller andre utviklerverktøy
 
 ### A. Installer på iPhone *(Anbefalt for vanlige brukere)*
 
-- **⬇️ Direkte nedlasting (`v1.2.2`)**: [Last ned `ai-diet-health-shortcut-v1.2.2.shortcut`](https://github.com/pinelliazz/ai-diet-health-shortcut/releases/download/v1.2.2/ai-diet-health-shortcut-v1.2.2.shortcut) — åpne lenken i **Safari på iPhone**, last ned filen, trykk på den og velg **Legg til snarvei** (den får navnet «**AI饮食记录**»).
-- **☁️ Offisiell Apple iCloud-lenke**: *Venter på verifisering.* En offisiell `icloud.com/shortcuts/...`-lenke fra verifisert `v1.2.2` blir lagt til her så snart den er opprettet og uavhengig kontrollert for at den ikke inneholder private data.
+- **⬇️ Direkte Release-nedlasting (`v1.2.3`)**: [Last ned `AI-Diet-Health-Shortcut-v1.2.3.shortcut`](https://github.com/pinelliazz/ai-diet-health-shortcut/releases/download/v1.2.3/AI-Diet-Health-Shortcut-v1.2.3.shortcut) — åpne lenken i **Safari på iPhone**, last ned filen, trykk på den og velg **Legg til snarvei**. Den importeres direkte som **`AI-Diet-Health-Shortcut-v1.2.3`** — **ingen manuell endring av navn trengs**.
+- **🇨🇳 Kinesisk filnavn (Valgfritt, identisk fil)**: Ønsker du det kinesiske navnet **`AI饮食记录 v1.2.3`** direkte? Åpne [`AI饮食记录 v1.2.3.shortcut`](https://github.com/pinelliazz/ai-diet-health-shortcut/raw/v1.2.3/AI%E9%A5%AE%E9%A3%9F%E8%AE%B0%E5%BD%95%20v1.2.3.shortcut) fra taggen (eller send via AirDrop fra Mac). Begge variantene deler `Shortcuts/AI饮食记录/records/`.
+- **☁️ Offisiell Apple iCloud-lenke**: *Venter på verifisering.* En offisiell `icloud.com/shortcuts/...`-lenke fra verifisert `v1.2.3` blir lagt til her så snart den er opprettet og uavhengig kontrollert for at den ikke inneholder private data.
 
 ### B. Installer med AI *(Anbefalt for AI-brukere)*
 
@@ -45,17 +43,17 @@ Les https://raw.githubusercontent.com/pinelliazz/ai-diet-health-shortcut/main/do
 
 ### C. Manuell installasjon
 
-- **📦 Offisiell Release-side**: [Release `v1.2.2` på GitHub](https://github.com/pinelliazz/ai-diet-health-shortcut/releases/tag/v1.2.2)
-- **🔒 Verifisert SHA-256**: `9d189e91c4e24437ea05a60c144e1963440657f223bba23f132f56bc35657569`
+- **📦 Offisiell Release-side**: [Release `v1.2.3` på GitHub](https://github.com/pinelliazz/ai-diet-health-shortcut/releases/tag/v1.2.3)
+- **🔒 Verifisert SHA-256**: `c85cc4e57b165f84eb5ca853dd0f75773c7c8c56eb067de466c21fa48f178887`
 - Se full veiledning under [Manuell installasjon og førstegangstilganger](#52-manuell-installasjon-og-førstegangstilganger).
 
 ---
 
 ## 2. Kom i gang på 3 steg
 
-1. **Installer & test trygt (30 sek)**: Legg til «**AI饮食记录**» på iPhone og kjør først en [forhåndsvisning uten skriving (`dry_run`)](#steg-2-kjør-først-en-forhåndsvisning-uten-skriving) — **ingenting** blir lagret i Apple Helse.
+1. **Installer & test trygt (30 sek)**: Legg til `AI-Diet-Health-Shortcut-v1.2.3` (eller `AI饮食记录 v1.2.3`) på iPhone og kjør først en [forhåndsvisning uten skriving (`dry_run`)](#steg-2-kjør-først-en-forhåndsvisning-uten-skriving) — **ingenting** blir lagret i Apple Helse.
 2. **Sett opp AI-assistenten**: Velg [Hurtigmodus](#hurtigmodus-start-i-hvilken-som-helst-chat), [Fast oppsett](#fast-oppsett-best-til-daglig-bruk) eller [Reserveoppskrift uten nett](#reserveoppskrift-uten-nett-hvis-ai-en-ikke-kan-åpne-github-lenker) nedenfor.
-3. **Ta bilde, kopier, bekreft**: Send bilde eller tekst av måltidet til AI-en → kopier JSON-blokken → trykk på «**AI饮食记录**» på iPhone → se over og bekreft.
+3. **Ta bilde, kopier, bekreft**: Send bilde eller tekst av måltidet til AI-en → kopier JSON-blokken → trykk på snarveien på iPhone → se over og bekreft.
 
 ---
 
@@ -64,7 +62,7 @@ Les https://raw.githubusercontent.com/pinelliazz/ai-diet-health-shortcut/main/do
 ```text
 [1. Bilde eller tekst av måltid]  ──►  [2. AI estimerer kalorier & makroer]
                                                  │
-                                    (Kopier & trykk «AI饮食记录»)
+                                    (Kopier & kjør v1.2.3)
                                                  ▼
 [4. Lagret i Apple Helse]        ◄──  [3. Kontroller & bekreft på iPhone]
 ```
@@ -78,7 +76,7 @@ Les https://raw.githubusercontent.com/pinelliazz/ai-diet-health-shortcut/main/do
 
 - 📸 **Bilde eller enkel tekstbeskrivelse** — slipp å lete opp hver ingrediens manuelt.
 - 🔥 **4 sentrale næringsverdier**: Kostenergi (`kcal`), protein (`g`), karbohydrater (`g`) og totalt fett (`g`).
-- 🍎 **Skriver rett til Apple Helse** (`v1.2.2` er testet på ekte iPhone for forhåndsvisning, HealthKit-lagring og duplikatvern).
+- 🍎 **Skriver rett til Apple Helse**: Retter feilen fra `v1.2.2` der tidligere dager ble logget på dagens dato ([#11](https://github.com/pinelliazz/ai-diet-health-shortcut/issues/11)). Verifisert på ekte iPhone for versjonsnavn, `YYYY-MM-DD`-etterregistrering til riktig historisk dato og duplikatvern (fulle ISO-tidsstempler med tidssone og kryssdato-batcher har bestått 51 offline-tester, men er ennå ikke verifisert på ekte iPhone).
 - 📅 **Hele dager samlet & etterregistrering**: Logg 1 til 50 måltider samtidig, eller etterfør tidligere dager med bare `YYYY-MM-DD`.
 - 🛡️ **Duplikatvern & gjenoppretting ved avbrudd**: En lokal loggfil per måltid hindrer doble kalorier og lar deg gjenoppta trygt hvis noe blir avbrutt.
 - 🔓 **Gratis, åpen kildekode, ingen server**: Snarveien gjør **null nettverkskall** og **null lesing fra Apple Helse**.
@@ -112,7 +110,7 @@ Hvis AI-klienten din ikke kan hente lenker fra nettet, utvid feltet under og kop
 <summary><b>Klikk for å vise og kopiere full instruksjon uten nett (Norsk Bokmål)</b></summary>
 
 ```text
-Lag JSON for iPhone-snarveien «AI饮食记录» basert kun på maten jeg faktisk har spist. Følg disse reglene nøye:
+Lag JSON for iPhone-snarveiene i «AI饮食记录»-serien (for eksempel AI-Diet-Health-Shortcut-v1.2.3 eller AI饮食记录 v1.2.3) basert kun på maten jeg faktisk har spist. Følg disse reglene nøye:
 
 Dato
 - Bruk den lokale kalenderdatoen jeg oppgir (du kan gjenbruke en eksplisitt dato fra samme samtale når den fortsatt gjelder måltidet). Hvis jeg bare sier «i dag» eller «i går» og du ikke har sikkert grunnlag for min lokale dato, spør meg om å bekrefte YYYY-MM-DD først. Behold opprinnelig dato for hvert måltid ved oppsummering over flere dager.
@@ -138,13 +136,13 @@ Utdataformat
 ### 5.2 Manuell installasjon og førstegangstilganger
 
 #### Steg 1: Importer til iPhone
-1. Åpne [ai-diet-health-shortcut-v1.2.2.shortcut](https://github.com/pinelliazz/ai-diet-health-shortcut/releases/download/v1.2.2/ai-diet-health-shortcut-v1.2.2.shortcut) i **Safari på iPhone** (eller last ned på Mac og send med AirDrop til iPhone).
-2. *(Valgfri kontroll på Mac)* `shasum -a 256 ai-diet-health-shortcut-v1.2.2.shortcut` skal gi `9d189e91c4e24437ea05a60c144e1963440657f223bba23f132f56bc35657569`.
-3. Trykk på filen og velg **Legg til snarvei** (vises som «**AI饮食记录**»).
-4. **Ved oppgradering**: Ikke slett mappen `Shortcuts/AI饮食记录/records/` i Filer-appen — da beholder du duplikatbeskyttelsen.
+1. Åpne [AI-Diet-Health-Shortcut-v1.2.3.shortcut](https://github.com/pinelliazz/ai-diet-health-shortcut/releases/download/v1.2.3/AI-Diet-Health-Shortcut-v1.2.3.shortcut) i **Safari på iPhone** (importeres rett inn som **`AI-Diet-Health-Shortcut-v1.2.3`** uten endring av navn), eller bruk [`AI饮食记录 v1.2.3.shortcut`](https://github.com/pinelliazz/ai-diet-health-shortcut/raw/v1.2.3/AI%E9%A5%AE%E9%A3%9F%E8%AE%B0%E5%BD%95%20v1.2.3.shortcut) / AirDrop fra Mac for **`AI饮食记录 v1.2.3`**.
+2. *(Valgfri kontroll på Mac)* `shasum -a 256 AI-Diet-Health-Shortcut-v1.2.3.shortcut` skal gi `c85cc4e57b165f84eb5ca853dd0f75773c7c8c56eb067de466c21fa48f178887`.
+3. Trykk på filen og velg **Legg til snarvei**.
+4. **Ved oppgradering fra `v1.2.2` eller eldre**: `v1.2.3` har eget versjonsnavn og kan ligge side om side med eldre utgaver. Ikke slett mappen `Shortcuts/AI饮食记录/records/` i Filer-appen — da beholder du duplikatbeskyttelsen.
 
 #### Steg 2: Kjør først en forhåndsvisning uten skriving
-Kopier denne syntetiske testblokken og kjør «**AI饮食记录**»:
+Kopier denne syntetiske testblokken og kjør **`AI-Diet-Health-Shortcut-v1.2.3`** (eller **`AI饮食记录 v1.2.3`**):
 
 ```json
 {
@@ -172,7 +170,7 @@ Første gang du lagrer et **ekte** måltid og trykker **`确认写入 Apple 健�
 
 ---
 
-### 5.3 Oversettelsestabell for kinesisk snarvei-UI (`v1.2.2`)
+### 5.3 Oversettelsestabell for kinesisk snarvei-UI (`v1.2.3`)
 
 | Tekst på iPhone-skjermen | Norsk betydning | Når den vises |
 |---|---|---|
@@ -237,7 +235,7 @@ iOS Snarveier viser kildeinformasjon (Content Attribution) første gang noe lagr
 2. **Denne snarveien (`AI饮食记录`)**: Kjører 100 % lokalt på iPhone — **null nettverkskall** og **null lesing fra Apple Helse**.
 3. **Lokale filer og synkronisering**: Loggfiler lagres i **Filer** (`Shortcuts/AI饮食记录/records/`) og følger eventuelle iCloud Drive- / Helse-innstillinger på enheten.
 
-**Kjente begrensninger (`v1.2.2`)**: Dialogene i selve snarveien er foreløpig på forenklet kinesisk; tydeligere duplikatmelding er planlagt i Issue `#7`. Se [KNOWN_LIMITATIONS_AND_CHECKLIST.md](KNOWN_LIMITATIONS_AND_CHECKLIST.md).
+**Kjente begrensninger (`v1.2.3`)**: Dialogene i selve snarveien er foreløpig på forenklet kinesisk; tydeligere duplikatmelding er planlagt i Issue `#7`. Fulle ISO-8601-tidsstempler med tidssone og kryssdato-batcher er dekket av 51 automatiske tester offline, men ennå ikke testet på ekte iPhone. Se [KNOWN_LIMITATIONS_AND_CHECKLIST.md](KNOWN_LIMITATIONS_AND_CHECKLIST.md).
 
 ---
 
@@ -255,7 +253,7 @@ Bidrag på alle språk er varmt velkommen — alt fra språkvask og iOS-tilbakem
 - **AI-indeks & installasjonsguide**: [llms.txt](llms.txt) · [docs/INSTALL_WITH_AI.md](docs/INSTALL_WITH_AI.md)
 - **Protokoll**: [NUTRITION_PROTOCOL.en.md](NUTRITION_PROTOCOL.en.md) · [NUTRITION_PROTOCOL.md](NUTRITION_PROTOCOL.md)
 - **Kildekode & generator**: [source/build_shortcut.py](source/build_shortcut.py) · [source/AI饮食记录.xml](source/AI饮食记录.xml)
-- **Automatiske tester (45 tester)**: [tests/](tests/)
+- **Automatiske tester (51 tester)**: [tests/](tests/)
 - **Utgivelsesmanifest & regler**: [release-manifest.json](release-manifest.json) · [CHANGELOG.md](CHANGELOG.md) · [AGENTS.md](AGENTS.md)
 - **Lisens**: [MIT-lisens](LICENSE)
 - **Tredjepartskreditering**: [Shortcuts Playground](https://github.com/viticci/shortcuts-playground-plugin) (MIT) og [OpenNutriSync](https://github.com/PrajwalSood/OpenNutriSync) (GPL-2.0, kun brukt som konseptuell referanse — ingen GPL-kode kopiert).

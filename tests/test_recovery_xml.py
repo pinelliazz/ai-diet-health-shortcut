@@ -7,7 +7,7 @@ Unknown actions and conditions fail loudly rather than being treated as no-ops.
 """
 
 from copy import deepcopy
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 import json
 import operator
@@ -43,12 +43,26 @@ class InterruptedHealthAction(Exception):
 
 
 class ShortcutTrace:
-    def __init__(self, actions, files=None, *, menu=None, fail_save=None, fail_health=None):
+    def __init__(
+        self,
+        actions,
+        files=None,
+        *,
+        menu=None,
+        fail_save=None,
+        fail_health=None,
+        run_time=None,
+        date_parse_overrides=None,
+        corrupt_stage5_date_fn=None,
+    ):
         self.actions = actions
         self.files = deepcopy(files or {})
         self.menu = menu
         self.fail_save = fail_save
         self.fail_health = fail_health
+        self.run_time = run_time or RUN_TIME
+        self.date_parse_overrides = dict(date_parse_overrides or {})
+        self.corrupt_stage5_date_fn = corrupt_stage5_date_fn
         self.events = []
         self.rendered_ui = []
         self.variables = {}
@@ -211,7 +225,10 @@ class ShortcutTrace:
             case "getclipboard":
                 return self.payload
             case "setvariable":
-                self.variables[params["WFVariableName"]] = val(params["WFInput"])
+                resolved = val(params["WFInput"])
+                if params["WFVariableName"] == "Record Date" and self.corrupt_stage5_date_fn is not None:
+                    resolved = self.corrupt_stage5_date_fn(resolved)
+                self.variables[params["WFVariableName"]] = resolved
             case "appendvariable":
                 self.variables.setdefault(params["WFVariableName"], []).append(val(params["WFInput"]))
             case "gettext":
@@ -220,30 +237,49 @@ class ShortcutTrace:
                 return float(params["WFNumberActionNumber"])
             case "math":
                 left, right = (float(val(params[key])) for key in ("WFInput", "WFMathOperand"))
-                result = {"-": operator.sub, "+": operator.add}[params.get("WFMathOperation", "+")](left, right)
+                result = {
+                    "-": operator.sub,
+                    "+": operator.add,
+                    "×": operator.mul,
+                    "÷": operator.truediv,
+                }[params.get("WFMathOperation", "+")](left, right)
                 return int(result) if result.is_integer() else result
             case "date":
                 mode = params["WFDateActionMode"]
                 if mode == "Current Date":
                     self.current_date_reads += 1
-                    return RUN_TIME
+                    return self.run_time
                 assert mode == "Specified Date", f"Unsupported Date action mode: {mode}"
+                raw_dt = val(params["WFDateActionDate"])
+                if raw_dt in self.date_parse_overrides:
+                    return self.date_parse_overrides[raw_dt]
                 try:
-                    result = parse_iso_datetime(val(params["WFDateActionDate"]))
+                    result = parse_iso_datetime(raw_dt)
                 except (TypeError, ValueError):
                     return None
-                return result if result.tzinfo else result.replace(tzinfo=RUN_TIME.tzinfo)
+                return result if result.tzinfo else result.replace(tzinfo=self.run_time.tzinfo)
             case "format.date":
                 date = val(params["WFDate"])
                 if isinstance(date, str):
                     date = parse_iso_datetime(date)
+                local_dt = date.astimezone(self.run_time.tzinfo)
                 match params["WFDateFormat"]:
                     case "yyyy-MM-dd":
-                        return date.strftime("%Y-%m-%d")
+                        return local_dt.strftime("%Y-%m-%d")
                     case "HH:mm:ss":
-                        return date.strftime("%H:%M:%S")
+                        return local_dt.strftime("%H:%M:%S")
+                    case "yyyy-MM-dd HH:mm:ss":
+                        return local_dt.strftime("%Y-%m-%d %H:%M:%S")
+                    case "XXXXX":
+                        off = local_dt.utcoffset()
+                        if off is None or off.total_seconds() == 0:
+                            return "Z"
+                        total_min = int(off.total_seconds() // 60)
+                        sign = "+" if total_min >= 0 else "-"
+                        hh, mm = divmod(abs(total_min), 60)
+                        return f"{sign}{hh:02d}:{mm:02d}"
                     case "yyyy-MM-dd'T'HH:mm:ssXXXXX":
-                        return date.isoformat()
+                        return local_dt.isoformat()
                 raise AssertionError(f"Unsupported date format: {params['WFDateFormat']}")
             case "gettimebetweendates":
                 left, right = (
@@ -287,8 +323,21 @@ class ShortcutTrace:
                 return matches[0].group(int(params["WFGroupIndex"])) if matches else None
             case "getitemfromlist":
                 items = val(params["WFInput"])
-                if items:
-                    return items[0].group() if isinstance(items[0], re.Match) else items[0]
+                if items is None:
+                    return None
+                seq = items if isinstance(items, list) else [items]
+                if not seq:
+                    return None
+                spec = params.get("WFItemSpecifier", "First Item")
+                if spec == "First Item":
+                    item = seq[0]
+                    return item.group() if isinstance(item, re.Match) else item
+                if spec == "Item At Index":
+                    idx = int(float(val(params["WFItemIndex"])))
+                    assert 1 <= idx <= len(seq), f"List index out of range: {idx} for len {len(seq)}"
+                    item = seq[idx - 1]
+                    return item.group() if isinstance(item, re.Match) else item
+                raise AssertionError(f"Unsupported WFItemSpecifier: {spec}")
             case "documentpicker.open":
                 assert params["WFShowFilePicker"] is False
                 record_id = Path(val(params["WFGetFilePath"])).stem
@@ -312,10 +361,15 @@ class ShortcutTrace:
             case "health.quantity.log":
                 self.health_count += 1
                 quantity = params["WFQuantitySampleQuantity"]["Value"]
+                sdate_param = params["WFQuantitySampleDate"]
+                assert sdate_param.get("WFSerializationType") == "WFTextTokenString", (
+                    f"WFQuantitySampleDate must use WFTextTokenString, got {sdate_param!r}"
+                )
+                att = sdate_param["Value"]["attachmentsByRange"]["{0, 1}"]
                 entry = (
                     params["WFQuantitySampleType"],
                     self._resolve(quantity["Magnitude"]),
-                    val(params["WFQuantitySampleDate"]),
+                    self._resolve(att),
                 )
                 if self.health_count == self.fail_health:
                     self.events.append(("health_interrupted", entry))
@@ -335,8 +389,8 @@ class TestGeneratedRecovery(unittest.TestCase):
             for action in plist["WFWorkflowActions"]
         ]
 
-    def run_trace(self, *, ledger=None, trailing_records=(), protocol_flags=None, **kwargs):
-        entry = {"id": RECORD_ID, "datetime": TIMESTAMP, **NUTRIENTS}
+    def run_trace(self, *, ledger=None, datetime=TIMESTAMP, trailing_records=(), protocol_flags=None, **kwargs):
+        entry = {"id": RECORD_ID, "datetime": datetime, **NUTRIENTS}
         fields = {"version": 1, "records": [entry, *trailing_records], **(protocol_flags or {})}
         files = {RECORD_ID: ledger} if ledger is not None else {}
         return ShortcutTrace(self.actions, files, **kwargs).run(fields)
@@ -651,6 +705,136 @@ class TestGeneratedRecovery(unittest.TestCase):
         self.assertIn(("alert", "本地账本已变化"), trace.events)
         self.assertFalse(any(name in ("save", "health") for name, _ in trace.events))
         self.assertNotIn(later["id"], trace.files)
+
+    def test_date_parse_failure_forbids_healthkit_write(self):
+        dec9 = parse_iso_datetime("2026-12-09T21:30:00+08:00")
+        for bad_dt in ("2025-02-29", "2025-02-29T12:00:00+08:00"):
+            with self.subTest(bad_dt=bad_dt):
+                t = self.run_trace(datetime=bad_dt, ledger=None, run_time=dec9)
+                self.assertFalse(any(name in ("save", "health", "menu") for name, _ in t.events))
+                self.assertEqual(t.files, {})
+
+        t_unparsed = self.run_trace(
+            datetime="2026-12-08",
+            ledger=None,
+            run_time=dec9,
+            date_parse_overrides={"2026-12-08 21:30:00": None},
+        )
+        self.assertIn(("alert", "日期时间无法识别"), t_unparsed.events)
+        self.assertFalse(any(name in ("save", "health", "menu") for name, _ in t_unparsed.events))
+        self.assertEqual(t_unparsed.files, {})
+
+        t_empty_s5 = self.run_trace(
+            datetime="2026-12-08",
+            ledger=None,
+            run_time=dec9,
+            corrupt_stage5_date_fn=lambda _dt: None,
+        )
+        self.assertIn(("alert", "写入日期无效"), t_empty_s5.events)
+        self.assertFalse(any(name in ("save", "health") for name, _ in t_empty_s5.events))
+        self.assertEqual(t_empty_s5.files, {})
+
+    def test_stage3_vs_stage5_date_mismatch_forbids_healthkit_write(self):
+        dec9 = parse_iso_datetime("2026-12-09T21:30:00+08:00")
+        t_drift = self.run_trace(
+            datetime="2026-12-08",
+            ledger=None,
+            run_time=dec9,
+            corrupt_stage5_date_fn=lambda _dt: dec9,
+        )
+        self.assertIn(("alert", "写入日期校验失败"), t_drift.events)
+        self.assertFalse(any(name in ("save", "health") for name, _ in t_drift.events))
+        self.assertEqual(t_drift.files, {})
+
+        t_minor = self.run_trace(
+            datetime="2026-12-08T12:30:00+08:00",
+            ledger=None,
+            run_time=dec9,
+            corrupt_stage5_date_fn=lambda dt: dt + timedelta(seconds=60),
+        )
+        self.assertIn(("alert", "写入日期校验失败"), t_minor.events)
+        self.assertFalse(any(name in ("save", "health") for name, _ in t_minor.events))
+        self.assertEqual(t_minor.files, {})
+
+    def test_historical_backfill_date_only_and_full_iso_write_exact_target_dates(self):
+        dec9 = parse_iso_datetime("2026-12-09T21:30:00+08:00")
+        cases = [
+            ("2026-12-08", parse_iso_datetime("2026-12-08T21:30:00+08:00")),
+            ("2026-12-08T12:30:00+08:00", parse_iso_datetime("2026-12-08T12:30:00+08:00")),
+            ("2026-12-08T23:30:00-05:00", parse_iso_datetime("2026-12-08T23:30:00-05:00")),
+            ("2026-12-08T04:30:00Z", parse_iso_datetime("2026-12-08T04:30:00+00:00")),
+        ]
+        for input_dt, expected_dt in cases:
+            with self.subTest(input_dt=input_dt):
+                t = self.run_trace(datetime=input_dt, ledger=None, run_time=dec9)
+                health_events = [sample for action, sample in t.events if action == "health"]
+                self.assertEqual(len(health_events), 4)
+                for sample_type, _, sample_dt in health_events:
+                    self.assertEqual(
+                        int(sample_dt.timestamp()),
+                        int(expected_dt.timestamp()),
+                        f"{sample_type} wrote wrong epoch {sample_dt} vs {expected_dt}",
+                    )
+                    self.assertEqual(
+                        sample_dt.astimezone(dec9.tzinfo).date(),
+                        expected_dt.astimezone(dec9.tzinfo).date(),
+                    )
+                self.assertEqual(t.files[RECORD_ID]["status"], "completed")
+
+    def test_mixed_multi_date_batch_assigns_each_meals_exact_date(self):
+        dec9 = parse_iso_datetime("2026-12-09T21:30:00+08:00")
+        meal1 = {"id": "20261207-dinner-01", "datetime": "2026-12-07", "calories": 510, "protein": 28, "carbs": 55, "fat": 18}
+        meal2 = {"id": "20261208-lunch-01", "datetime": "2026-12-08T12:15:00+08:00", "calories": 640, "protein": 36, "carbs": 70, "fat": 22}
+        meal3 = {"id": "20261209-breakfast-01", "datetime": "2026-12-09", "calories": 420, "protein": 20, "carbs": 48, "fat": 14}
+        t = ShortcutTrace(self.actions, {}, run_time=dec9).run(
+            {"version": 1, "records": [meal1, meal2, meal3]}
+        )
+        health_events = [sample for action, sample in t.events if action == "health"]
+        self.assertEqual(len(health_events), 12)
+        expected_dts = (
+            [parse_iso_datetime("2026-12-07T21:30:00+08:00")] * 4
+            + [parse_iso_datetime("2026-12-08T12:15:00+08:00")] * 4
+            + [parse_iso_datetime("2026-12-09T21:30:00+08:00")] * 4
+        )
+        for (_, _, got_dt), exp_dt in zip(health_events, expected_dts):
+            self.assertEqual(int(got_dt.timestamp()), int(exp_dt.timestamp()))
+            self.assertEqual(got_dt.astimezone(dec9.tzinfo).date(), exp_dt.astimezone(dec9.tzinfo).date())
+
+    def test_historical_record_duplicate_reimport_skips_safely(self):
+        dec9_first = parse_iso_datetime("2026-12-09T10:15:00+08:00")
+        dec9_second = parse_iso_datetime("2026-12-09T22:45:00+08:00")
+        t1 = self.run_trace(datetime="2026-12-08", ledger=None, run_time=dec9_first)
+        self.assertEqual(len([1 for action, _ in t1.events if action == "health"]), 4)
+        self.assertTrue(t1.files[RECORD_ID]["datetime"].startswith("2026-12-08T"))
+
+        t2 = self.run_trace(datetime="2026-12-08", ledger=t1.files[RECORD_ID], run_time=dec9_second)
+        self.assertIn(("alert", "无需写入（已跳过或阻止）"), t2.events)
+        self.assertFalse(any(name in ("save", "health", "menu") for name, _ in t2.events))
+        self.assertEqual(t2.variables["Preview Skip Count"], 1)
+
+    def test_xml_date_variable_wiring_uses_token_string_and_normalized_dates(self):
+        health_logs = [p for a, p in self.actions if a == "health.quantity.log"]
+        self.assertEqual(len(health_logs), 4)
+        for p in health_logs:
+            self.assertEqual(p["WFQuantitySampleDate"]["WFSerializationType"], "WFTextTokenString")
+            self.assertEqual(
+                p["WFQuantitySampleDate"]["Value"],
+                {
+                    "string": "\ufffc",
+                    "attachmentsByRange": {"{0, 1}": {"Type": "Variable", "VariableName": "Record Date"}},
+                },
+            )
+        list_gets = [
+            p for a, p in self.actions
+            if a == "getitemfromlist"
+            and p.get("WFItemSpecifier") == "Item At Index"
+            and p.get("WFInput", {}).get("Value", {}).get("VariableName") == "Normalized Dates"
+        ]
+        self.assertEqual(len(list_gets), 1)
+        self.assertEqual(
+            list_gets[0]["WFItemIndex"]["Value"],
+            {"Type": "Variable", "VariableName": "Write Index"},
+        )
 
 
 if __name__ == "__main__":

@@ -5,7 +5,7 @@
 Copiez le bloc ci-dessous dans les instructions personnalisées ou la conversation de votre assistant IA (ChatGPT, Gemini, Claude, etc.). Si votre client permet d’ajouter des documents de référence, joignez également [NUTRITION_PROTOCOL.en.md](../../NUTRITION_PROTOCOL.en.md) (ou [NUTRITION_PROTOCOL.md](../../NUTRITION_PROTOCOL.md)).
 
 ```text
-Génère le JSON destiné au raccourci iPhone « AI饮食记录 » uniquement à partir des aliments que j’ai réellement mangés. Respecte strictement ces règles :
+Génère le JSON destiné à la série de raccourcis iPhone « AI饮食记录 » (par exemple AI-Diet-Health-Shortcut-v1.2.3 ou AI饮食记录 v1.2.3) uniquement à partir des aliments que j’ai réellement mangés. Respecte strictement ces règles :
 
 Dates
 - Utilise la date calendaire locale que j’indique (tu peux réutiliser une date explicite déjà établie dans cette conversation si elle s’applique toujours à ce repas). Si je dis seulement « aujourd’hui » ou « hier » sans base fiable pour connaître ma date locale actuelle, demande-moi d’abord de confirmer YYYY-MM-DD. Conserve la date réelle de chaque repas en cas de récapitulatif sur plusieurs jours.

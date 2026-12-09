@@ -1,5 +1,5 @@
 {
-  "version": "1.2.2",
+  "version": "1.2.3",
   "status": "release",
   "ios_device_validation": "passed",
   "toolchain": {
@@ -10,8 +10,8 @@
     "signing_mode": "anyone"
   },
   "artifacts": {
-    "source/build_shortcut.py": "75563a82cbf6922c2be35d5c8997e0e5a1f41d059a7852cd344eb412415ca5f0",
-    "source/AI饮食记录.xml": "e47e53bb76bd6fcc1043b748f8b4f0c5e5ea98302dd1593b6410f270580a4f4c",
-    "AI饮食记录.shortcut": "9d189e91c4e24437ea05a60c144e1963440657f223bba23f132f56bc35657569"
+    "source/build_shortcut.py": "91a1c66f0d2e43b417093528b134a5e96d49458b032326b24dc9a8e2af608873",
+    "source/AI饮食记录.xml": "c2bba43ee09f131b4eb411ba3e4b257d4ac854e926a98f32bf213d73a1245c83",
+    "AI饮食记录 v1.2.3.shortcut": "c85cc4e57b165f84eb5ca853dd0f75773c7c8c56eb067de466c21fa48f178887"
   }
 }

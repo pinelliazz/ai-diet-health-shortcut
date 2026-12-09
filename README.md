@@ -2,14 +2,11 @@
 
 # 🍎 AI Diet Health Shortcut
 
-[![Release](https://img.shields.io/badge/Release-v1.2.2-brightgreen)](https://github.com/pinelliazz/ai-diet-health-shortcut/releases/tag/v1.2.2)
+[![Release](https://img.shields.io/badge/Release-v1.2.3-brightgreen)](https://github.com/pinelliazz/ai-diet-health-shortcut/releases/tag/v1.2.3)
 [![Install with AI](https://img.shields.io/badge/Install%20with%20AI-Guide-blueviolet)](docs/INSTALL_WITH_AI.md)
 [![Platform](https://img.shields.io/badge/Platform-iOS%20Shortcuts-007AFF)](https://support.apple.com/guide/shortcuts/welcome/ios)
 [![Apple Health](https://img.shields.io/badge/Integration-Apple%20Health-FF2D55)](https://www.apple.com/ios/health/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-
-> [!WARNING]
-> **Temporary Notice for `v1.2.2` Users**: We confirmed a bug where **historical meal backfills** (past calendar dates) in `v1.2.2` are saved under **today's date** inside Apple Health ([Issue #11](https://github.com/pinelliazz/ai-diet-health-shortcut/issues/11)). Please **pause historical meal backfilling** until patch `v1.2.3` is verified and released. **Same-day meal logging is unaffected.**
 
 **Trying to lose weight or hit your macros, but tired of logging every single bite?**
 
@@ -18,7 +15,7 @@ Snap a photo or type what you ate. Let ChatGPT, Gemini, or Claude estimate the n
 No searching tedious food databases, no manual macro math, and no extra diet-app subscriptions.
 
 > **Honesty & Accuracy Notice**: Nutrition numbers are AI estimates, not lab measurements, and this tool makes **no weight-loss or medical promises**. You review and confirm every import on your iPhone before anything is saved. The Shortcut itself is 100% free and open source (your chosen AI service may have its own plan or usage limits).  
-> **UI Language Note (`v1.2.2`)**: On-screen menus inside the iPhone Shortcut are currently in **Simplified Chinese** (`AI饮食记录`). See the [Chinese UI Reference Table](#53-chinese-ui-reference-table-v122) below, or help translate the Shortcut UI in our [i18n Roadmap](https://github.com/pinelliazz/ai-diet-health-shortcut/issues?q=is%3Aissue+is%3Aopen+label%3Ai18n).
+> **UI Language Note (`v1.2.3`)**: On-screen menus inside the iPhone Shortcut are currently in **Simplified Chinese**. See the [Chinese UI Reference Table](#53-chinese-ui-reference-table-v123) below, or help translate the Shortcut UI in our [i18n Roadmap](https://github.com/pinelliazz/ai-diet-health-shortcut/issues?q=is%3Aissue+is%3Aopen+label%3Ai18n).
 
 ---
 
@@ -28,8 +25,9 @@ Pick the option that suits you best — everyday iPhone users do **not** need Py
 
 ### Option A — Install on iPhone *(Recommended for Everyday Users)*
 
-- **⬇️ Direct Download (`v1.2.2`)**: [Download `ai-diet-health-shortcut-v1.2.2.shortcut`](https://github.com/pinelliazz/ai-diet-health-shortcut/releases/download/v1.2.2/ai-diet-health-shortcut-v1.2.2.shortcut) — open in **Safari on iPhone**, download, tap the file, and tap **Add Shortcut** (appears in Shortcuts as `AI饮食记录`).
-- **☁️ Apple iCloud One-Tap Link**: *Pending verification.* An official `icloud.com/shortcuts/...` share link built directly from verified `v1.2.2` will be added here once created and independently verified against `source/AI饮食记录.xml`.
+- **⬇️ Direct Release Download (`v1.2.3`)**: [Download `AI-Diet-Health-Shortcut-v1.2.3.shortcut`](https://github.com/pinelliazz/ai-diet-health-shortcut/releases/download/v1.2.3/AI-Diet-Health-Shortcut-v1.2.3.shortcut) — open in **Safari on iPhone**, download, tap the file, and tap **Add Shortcut**. It imports directly as **`AI-Diet-Health-Shortcut-v1.2.3`** with **no manual renaming required**.
+- **🇨🇳 Chinese Filename Download (Optional, Byte-Identical)**: Prefer the Chinese Shortcut name without renaming? Download [`AI饮食记录 v1.2.3.shortcut`](https://github.com/pinelliazz/ai-diet-health-shortcut/raw/v1.2.3/AI%E9%A5%AE%E9%A3%9F%E8%AE%B0%E5%BD%95%20v1.2.3.shortcut) directly from the tagged commit (or AirDrop from Mac) — imports as **`AI饮食记录 v1.2.3`**. Both variants share `Shortcuts/AI饮食记录/records/`.
+- **☁️ Apple iCloud One-Tap Link**: *Pending verification.* An official `icloud.com/shortcuts/...` share link built directly from verified `v1.2.3` will be added here once created and independently verified against `source/AI饮食记录.xml`.
 
 ### Option B — Install with AI *(Recommended for AI Users)*
 
@@ -45,17 +43,17 @@ Please read https://raw.githubusercontent.com/pinelliazz/ai-diet-health-shortcut
 
 ### Option C — Manual Installation
 
-- **📦 Official Release Page**: [Release `v1.2.2` on GitHub](https://github.com/pinelliazz/ai-diet-health-shortcut/releases/tag/v1.2.2)
-- **🔒 Verified SHA-256**: `9d189e91c4e24437ea05a60c144e1963440657f223bba23f132f56bc35657569`
+- **📦 Official Release Page**: [Release `v1.2.3` on GitHub](https://github.com/pinelliazz/ai-diet-health-shortcut/releases/tag/v1.2.3)
+- **🔒 Verified SHA-256**: `c85cc4e57b165f84eb5ca853dd0f75773c7c8c56eb067de466c21fa48f178887`
 - See the [step-by-step manual guide & first-time permissions](#52-manual-installation--first-time-permissions) below.
 
 ---
 
 ## 2. 3-Step Quick Start
 
-1. **Install & Safe Preview (30s)**: Install `AI饮食记录` on your iPhone and run the [safe `dry_run` preview](#step-2-run-a-zero-write-preview-first) first — it writes **nothing** to Apple Health.
+1. **Install & Safe Preview (30s)**: Install `AI-Diet-Health-Shortcut-v1.2.3` (or `AI饮食记录 v1.2.3`) on your iPhone and run the [safe `dry_run` preview](#step-2-run-a-zero-write-preview-first) first — it writes **nothing** to Apple Health.
 2. **Set Up Your AI**: Pick [Quick Mode](#quick-mode-start-in-any-chat), [Persistent Mode](#persistent-mode-best-for-daily-use), or the [Offline Fallback](#offline-fallback-if-your-ai-cannot-open-github-links) below.
-3. **Snap, Copy, Confirm**: Send your meal photo or description to your AI → copy the nutrition block it gives you → tap **`AI饮食记录`** on iPhone → review and confirm.
+3. **Snap, Copy, Confirm**: Send your meal photo or description to your AI → copy the nutrition block it gives you → tap **`AI-Diet-Health-Shortcut-v1.2.3`** (or **`AI饮食记录 v1.2.3`**) on iPhone → review and confirm.
 
 ---
 
@@ -64,13 +62,13 @@ Please read https://raw.githubusercontent.com/pinelliazz/ai-diet-health-shortcut
 ```text
 [1. Meal Photo / Text]  ──►  [2. AI Estimates Calories & Macros]
                                        │
-                                (Copy & tap「AI饮食记录」)
+                        (Copy & run v1.2.3 Shortcut)
                                        ▼
 [4. Saved in Apple Health]  ◄──  [3. Review Summary & Tap Confirm]
 ```
 
 > **🎬 Real iPhone Demo Coming Soon (Reserved Slot)**  
-> A real iPhone screen recording / GIF (meal photo → copy → `AI饮食记录` preview → Apple Health) will be placed here once captured using test meals and cleared through our privacy review. *(No simulated or fabricated screenshots are shown here.)*
+> A real iPhone screen recording / GIF (meal photo → copy → `v1.2.3` preview → Apple Health) will be placed here once captured using test meals and cleared through our privacy review. *(No simulated or fabricated screenshots are shown here.)*
 
 ---
 
@@ -78,7 +76,7 @@ Please read https://raw.githubusercontent.com/pinelliazz/ai-diet-health-shortcut
 
 - 📸 **Snap a photo or describe food in plain words** — skip searching ingredient lists item by item.
 - 🔥 **Logs 4 essential nutrition metrics**: Dietary Energy (`kcal`), Protein (`g`), Carbohydrates (`g`), and Total Fat (`g`).
-- 🍎 **Writes straight to Apple Health** (`v1.2.2` verified on a real iPhone for preview, HealthKit writes, and duplicate skipping).
+- 🍎 **Writes straight to Apple Health**: Fixes the `v1.2.2` historical-date bug ([#11](https://github.com/pinelliazz/ai-diet-health-shortcut/issues/11)). Verified on a real iPhone for versioned display name, `YYYY-MM-DD` historical backfill to the target date, and duplicate-import blocking (full ISO timezone timestamps & cross-date mixed batches pass 51 offline tests and await real-iPhone verification).
 - 📅 **Full-day batches & past-day backfills**: Log 1 to 50 meals at once, or backfill yesterday by date without guessing exact timestamps.
 - 🛡️ **Anti-duplicate & crash-recovery protection**: Every meal gets a local ledger receipt so re-running the same meal won't double your calories, and interrupted runs can resume safely.
 - 🔓 **Free, open source, zero server**: The Shortcut makes **zero network requests** and **zero Apple Health reads** — everything stays on your iPhone.
@@ -112,7 +110,7 @@ If your AI client cannot fetch web links, click below to copy the complete self-
 <summary><b>Click to expand & copy full offline AI instructions (English)</b></summary>
 
 ```text
-Generate JSON for the "AI饮食记录" (AI Diet Logger) iPhone Shortcut based only on the food I actually ate. Follow these rules strictly:
+Generate JSON for the "AI饮食记录" / AI Diet Health Shortcut series (such as AI-Diet-Health-Shortcut-v1.2.3 or AI饮食记录 v1.2.3) on iPhone based only on the food I actually ate. Follow these rules strictly:
 
 Dates
 - Use the local calendar date I provide (you may reuse an explicit date already established in this conversation when it still applies to the meal). If I only say "today" or "yesterday" and you do not have a reliable basis for my current local date, ask me to confirm YYYY-MM-DD first. Keep each meal's own date in multi-day summaries.
@@ -138,13 +136,13 @@ Output Format
 ### 5.2 Manual Installation & First-Time Permissions
 
 #### Step 1: Import on iPhone
-1. Open [ai-diet-health-shortcut-v1.2.2.shortcut](https://github.com/pinelliazz/ai-diet-health-shortcut/releases/download/v1.2.2/ai-diet-health-shortcut-v1.2.2.shortcut) in **iPhone Safari** (or download on a Mac and AirDrop it to your iPhone).
-2. *(Optional Mac integrity check)* Run `shasum -a 256 ai-diet-health-shortcut-v1.2.2.shortcut` and confirm it equals `9d189e91c4e24437ea05a60c144e1963440657f223bba23f132f56bc35657569`.
-3. Tap the file and choose **Add Shortcut**. It appears as **`AI饮食记录`**. *(Optional: add it to your Home Screen, Control Center, or Action Button.)*
-4. **Upgrading from an older version?** Keep your `Shortcuts/AI饮食记录/records/` folder in Files intact so your duplicate-protection history stays preserved.
+1. Open [AI-Diet-Health-Shortcut-v1.2.3.shortcut](https://github.com/pinelliazz/ai-diet-health-shortcut/releases/download/v1.2.3/AI-Diet-Health-Shortcut-v1.2.3.shortcut) in **iPhone Safari** (imports as **`AI-Diet-Health-Shortcut-v1.2.3`** with zero manual renaming needed), or open [`AI饮食记录 v1.2.3.shortcut`](https://github.com/pinelliazz/ai-diet-health-shortcut/raw/v1.2.3/AI%E9%A5%AE%E9%A3%9F%E8%AE%B0%E5%BD%95%20v1.2.3.shortcut) / AirDrop from Mac to import as **`AI饮食记录 v1.2.3`**.
+2. *(Optional Mac integrity check)* Run `shasum -a 256 AI-Diet-Health-Shortcut-v1.2.3.shortcut` and confirm it equals `c85cc4e57b165f84eb5ca853dd0f75773c7c8c56eb067de466c21fa48f178887`.
+3. Tap the file and choose **Add Shortcut**. *(Optional: add it to your Home Screen, Control Center, or Action Button.)*
+4. **Upgrading from `v1.2.2` or earlier?** `v1.2.3` carries a versioned name and coexists safely with older installs. Keep your `Shortcuts/AI饮食记录/records/` folder in Files intact so your duplicate-protection history carries over seamlessly.
 
 #### Step 2: Run a Zero-Write Preview First
-Copy this synthetic test JSON and tap **`AI饮食记录`**:
+Copy this synthetic test JSON and tap **`AI-Diet-Health-Shortcut-v1.2.3`** (or **`AI饮食记录 v1.2.3`**):
 
 ```json
 {
@@ -172,9 +170,9 @@ When you log your first **real** meal and tap **`确认写入 Apple 健康`** (*
 
 ---
 
-### 5.3 Chinese UI Reference Table (`v1.2.2`)
+### 5.3 Chinese UI Reference Table (`v1.2.3`)
 
-Until Shortcut UI translations ship, use this quick lookup for what appears on your iPhone (`AI饮食记录`):
+Until Shortcut UI translations ship, use this quick lookup for what appears on your iPhone:
 
 | Chinese Screen Text | English Meaning | When Shown |
 |---|---|---|
@@ -239,7 +237,7 @@ iOS Shortcuts tracks clipboard Content Attribution on the first save prompt. Onl
 2. **This Shortcut (`AI饮食记录`)**: Runs 100% locally on your iPhone — **zero network calls** and **zero Apple Health reads**, writing only the 4 nutrition metrics after your explicit confirmation.
 3. **Local Files & System Sync**: Per-meal ledger files live under `Shortcuts/AI饮食记录/records/` in iOS **Files**. If iCloud Drive and Apple Health iCloud sync are turned on in iOS Settings, those files and Health records sync under your Apple Account settings.
 
-**Known Limitations (`v1.2.2`)**: On-screen prompts are currently Simplified Chinese; duplicate-skip wording in quick-exit alerts is scheduled for UX refinement (Issue `#7`); Apple Health samples are cumulative across apps. See [KNOWN_LIMITATIONS_AND_CHECKLIST.md](KNOWN_LIMITATIONS_AND_CHECKLIST.md) for concurrency bounds and recovery guarantees.
+**Known Limitations (`v1.2.3`)**: On-screen prompts remain Simplified Chinese; duplicate-skip wording refinement is tracked in Issue `#7`; Apple Health samples are cumulative across apps; full ISO 8601 timezone timestamps and cross-date mixed batch imports are covered by 51 offline automated tests and have not yet been verified on a real iPhone. See [KNOWN_LIMITATIONS_AND_CHECKLIST.md](KNOWN_LIMITATIONS_AND_CHECKLIST.md) for verification records, concurrency bounds, and recovery guarantees.
 
 ---
 
@@ -257,7 +255,7 @@ Contributions from every language and background are welcome — from translatio
 - **AI-Readable Index & Onboarding**: [llms.txt](llms.txt) · [docs/INSTALL_WITH_AI.md](docs/INSTALL_WITH_AI.md)
 - **Protocol & Schema**: [NUTRITION_PROTOCOL.en.md](NUTRITION_PROTOCOL.en.md) · [NUTRITION_PROTOCOL.md](NUTRITION_PROTOCOL.md)
 - **Shortcut Source & Generator**: [source/build_shortcut.py](source/build_shortcut.py) · [source/AI饮食记录.xml](source/AI饮食记录.xml)
-- **Offline Test Suite (45 tests)**: [tests/](tests/) (plist validation, UTF-16 offsets, `WorkflowKit` checks, WAL state machine, recovery & tamper tests)
+- **Offline Test Suite (51 tests)**: [tests/](tests/) (plist validation, UTF-16 offsets, `WorkflowKit` `WFDateFieldParameterState` checks, WAL state machine, historical date & recovery tests)
 - **Release & Governance**: [release-manifest.json](release-manifest.json) · [CHANGELOG.md](CHANGELOG.md) · [AGENTS.md](AGENTS.md)
 - **License**: [MIT License](LICENSE)
 - **Third-Party Attributions**:

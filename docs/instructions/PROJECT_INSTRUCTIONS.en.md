@@ -5,7 +5,7 @@
 Copy the code block below into your AI assistant's custom instructions or conversation prompt. If your AI client supports attaching reference files or project knowledge (such as ChatGPT Projects or Gemini Gems), also include [NUTRITION_PROTOCOL.en.md](../../NUTRITION_PROTOCOL.en.md) (and optionally [NUTRITION_PROTOCOL.md](../../NUTRITION_PROTOCOL.md)).
 
 ```text
-Generate JSON for the "AI饮食记录" (AI Diet Logger) iPhone Shortcut based only on the food I actually ate. Follow these rules strictly:
+Generate JSON for the "AI饮食记录" / AI Diet Health Shortcut series (such as AI-Diet-Health-Shortcut-v1.2.3 or AI饮食记录 v1.2.3) on iPhone based only on the food I actually ate. Follow these rules strictly:
 
 Dates
 - Use the local calendar date I provide (you may reuse an explicit date already established in this conversation when it still applies to the meal). If I only say "today" or "yesterday" and you do not have a reliable basis for my current local date, ask me to confirm YYYY-MM-DD first. Keep each meal's own date in multi-day summaries.

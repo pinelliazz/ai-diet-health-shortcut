@@ -27,6 +27,12 @@ import uuid
 from pathlib import Path
 from typing import Any
 
+SHORTCUT_BASE_NAME = "AI饮食记录"
+SHORTCUT_VERSION = "1.2.3"
+SHORTCUT_DISPLAY_NAME = f"{SHORTCUT_BASE_NAME} v{SHORTCUT_VERSION}"
+LEDGER_FOLDER_PATH = f"{SHORTCUT_BASE_NAME}/records"
+SIGNED_SHORTCUT_FILENAME = f"{SHORTCUT_DISPLAY_NAME}.shortcut"
+
 ICON_GLYPH_NUMBER = 62337  # appleHealthTrends
 ICON_START_COLOR = 4292093695  # Green (#53CD6B)
 
@@ -545,7 +551,7 @@ class Builder:
                 "WFFileErrorIfNotFound": False,
                 "WFShowFilePicker": False,
                 "WFGetFilePath": token_string(
-                    [("lit", "AI饮食记录/records/"), *id_parts, ("lit", ".json")]
+                    [("lit", f"{LEDGER_FOLDER_PATH}/"), *id_parts, ("lit", ".json")]
                 ),
             },
         )
@@ -571,7 +577,7 @@ class Builder:
                 "WFInput": out_ref(name_uid, "Renamed Item"),
                 "WFAskWhereToSave": False,
                 "WFSaveFileOverwrite": True,
-                "WFFileDestinationPath": "AI饮食记录/records/",
+                "WFFileDestinationPath": f"{LEDGER_FOLDER_PATH}/",
             },
         )
         g_save = new_uuid()
@@ -609,9 +615,224 @@ class Builder:
                     },
                     "WFSerializationType": "WFQuantityFieldValue",
                 },
-                "WFQuantitySampleDate": var_ref(date_var),
+                "WFQuantitySampleDate": tok_var(date_var),
             },
         )
+
+    def verify_full_iso_date(self, iso_var: str, parsed_date_uid: str) -> None:
+        """Verify a full ISO 8601 datetime parses to exact calendar day and UTC epoch."""
+        u_iso_m = self.match_text(
+            [("var", iso_var)],
+            r"^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?(Z|([+-])(\d{2}):(\d{2}))$",
+        )
+        u_iso_mc = self.count_items(out_ref(u_iso_m, "Matches"))
+        g_iso_ok = new_uuid()
+        self.if_start(
+            g_iso_ok,
+            0,
+            out_ref(u_iso_mc, "Count"),
+            num_val="1",
+            wiring_comment=f"- Input checks {iso_var} matched ISO 8601 components before epoch verification",
+        )
+        self.fail_and_exit(
+            "日期时间格式非法",
+            [("lit", "第 "), ("var", "Current Index"), ("lit", " 条 datetime「"), ("var", iso_var), ("lit", "」无法拆解时间与时区。")],
+        )
+        self.if_end(g_iso_ok)
+
+        u_ymd = self.match_get_group(u_iso_m, 1)
+        u_hh = self.match_get_group(u_iso_m, 2)
+        u_mm = self.match_get_group(u_iso_m, 3)
+        u_ss = self.match_get_group(u_iso_m, 4)
+        u_tz = self.match_get_group(u_iso_m, 5)
+        u_tz_sign = self.match_get_group(u_iso_m, 6)
+        u_tz_h = self.match_get_group(u_iso_m, 7)
+        u_tz_m = self.match_get_group(u_iso_m, 8)
+
+        self.set_text_var("ISO Sec Str", [("lit", "00")])
+        g_has_ss = new_uuid()
+        self.if_start(
+            g_has_ss,
+            100,
+            out_ref(u_ss, "Text"),
+            wiring_comment="- Input checks optional ISO seconds group is present",
+        )
+        self.set_text_var("ISO Sec Str", [("out", (u_ss, "Text"))])
+        self.if_end(g_has_ss)
+
+        u_zero_off = self.number("0")
+        self.set_var("Input Offset Secs", out_ref(u_zero_off, "Number"))
+        u_tz_t = self.text([("out", (u_tz, "Text"))])
+        g_tz_z = new_uuid()
+        self.if_start(
+            g_tz_z,
+            5,
+            out_ref(u_tz_t, "Text"),
+            str_val="Z",
+            wiring_comment="- Input checks ISO timezone != Z before computing offset seconds",
+        )
+        u_in_h = self.coerce_number(out_ref(u_tz_h, "Text"))
+        u_in_h_s = self.math_op(out_ref(u_in_h, "Calculation Result"), "3600", op="×")
+        u_in_m = self.coerce_number(out_ref(u_tz_m, "Text"))
+        u_in_m_s = self.math_op(out_ref(u_in_m, "Calculation Result"), "60", op="×")
+        u_in_abs = self.math_op(
+            out_ref(u_in_h_s, "Calculation Result"),
+            out_ref(u_in_m_s, "Calculation Result"),
+        )
+        u_tz_sign_t = self.text([("out", (u_tz_sign, "Text"))])
+        g_tz_neg = new_uuid()
+        self.if_start(
+            g_tz_neg,
+            4,
+            out_ref(u_tz_sign_t, "Text"),
+            str_val="-",
+            wiring_comment="- Input checks ISO timezone sign == '-'",
+        )
+        u_in_neg = self.math_op(
+            out_ref(u_zero_off, "Number"),
+            out_ref(u_in_abs, "Calculation Result"),
+            op="-",
+        )
+        self.set_var("Input Offset Secs", out_ref(u_in_neg, "Calculation Result"))
+        self.if_else(g_tz_neg)
+        self.set_var("Input Offset Secs", out_ref(u_in_abs, "Calculation Result"))
+        self.if_end(g_tz_neg)
+        self.if_end(g_tz_z)
+
+        u_noon_txt = self.text([("out", (u_ymd, "Text")), ("lit", " 12:00:00")])
+        u_noon = self.specified_date([("out", (u_noon_txt, "Text"))])
+        g_noon_ok = new_uuid()
+        self.if_start(
+            g_noon_ok,
+            101,
+            out_ref(u_noon, "Date"),
+            wiring_comment="- Input checks Date output parsed from noon calendar anchor",
+        )
+        self.fail_and_exit(
+            "日期不合法",
+            [("lit", "第 "), ("var", "Current Index"), ("lit", " 条日期「"), ("out", (u_ymd, "Text")), ("lit", "」无法解析。")],
+        )
+        self.if_end(g_noon_ok)
+
+        u_noon_chk = self.format_date_custom(tok_out(u_noon, "Date"), "yyyy-MM-dd HH:mm:ss")
+        u_noon_chk_t = self.text([("out", (u_noon_chk, "Formatted Date"))])
+        g_noon_cal = new_uuid()
+        self.if_start(
+            g_noon_cal,
+            5,
+            out_ref(u_noon_chk_t, "Text"),
+            str_val=tok_out(u_noon_txt, "Text"),
+            wiring_comment="- Input verifies noon anchor local calendar date matches input YYYY-MM-DD",
+        )
+        self.fail_and_exit(
+            "日期不合法",
+            [("lit", "第 "), ("var", "Current Index"), ("lit", " 条日期「"), ("out", (u_ymd, "Text")), ("lit", "」不是有效公历日期。")],
+        )
+        self.if_end(g_noon_cal)
+
+        u_noon_tz = self.format_date_custom(tok_out(u_noon, "Date"), "XXXXX")
+        u_noon_tz_t = self.text([("out", (u_noon_tz, "Formatted Date"))])
+        self.set_var("Local Noon Offset Secs", out_ref(u_zero_off, "Number"))
+        g_loc_z = new_uuid()
+        self.if_start(
+            g_loc_z,
+            5,
+            out_ref(u_noon_tz_t, "Text"),
+            str_val="Z",
+            wiring_comment="- Input checks local noon timezone != Z",
+        )
+        u_loc_m = self.match_text([("out", (u_noon_tz_t, "Text"))], r"^([+-])(\d{2}):(\d{2})$")
+        u_loc_mc = self.count_items(out_ref(u_loc_m, "Matches"))
+        g_loc_m_ok = new_uuid()
+        self.if_start(
+            g_loc_m_ok,
+            0,
+            out_ref(u_loc_mc, "Count"),
+            num_val="1",
+            wiring_comment="- Input checks local timezone offset matched ±HH:MM",
+        )
+        self.fail_and_exit(
+            "本地时区无法识别",
+            [("lit", "无法识别日期所在本地时区偏移："), ("out", (u_noon_tz_t, "Text"))],
+        )
+        self.if_end(g_loc_m_ok)
+
+        u_loc_sgn = self.match_get_group(u_loc_m, 1)
+        u_loc_h = self.match_get_group(u_loc_m, 2)
+        u_loc_min = self.match_get_group(u_loc_m, 3)
+        u_lh_n = self.coerce_number(out_ref(u_loc_h, "Text"))
+        u_lh_s = self.math_op(out_ref(u_lh_n, "Calculation Result"), "3600", op="×")
+        u_lm_n = self.coerce_number(out_ref(u_loc_min, "Text"))
+        u_lm_s = self.math_op(out_ref(u_lm_n, "Calculation Result"), "60", op="×")
+        u_loc_abs = self.math_op(
+            out_ref(u_lh_s, "Calculation Result"),
+            out_ref(u_lm_s, "Calculation Result"),
+        )
+        u_loc_sgn_t = self.text([("out", (u_loc_sgn, "Text"))])
+        g_loc_neg = new_uuid()
+        self.if_start(
+            g_loc_neg,
+            4,
+            out_ref(u_loc_sgn_t, "Text"),
+            str_val="-",
+            wiring_comment="- Input checks local timezone offset sign == '-'",
+        )
+        u_loc_neg = self.math_op(
+            out_ref(u_zero_off, "Number"),
+            out_ref(u_loc_abs, "Calculation Result"),
+            op="-",
+        )
+        self.set_var("Local Noon Offset Secs", out_ref(u_loc_neg, "Calculation Result"))
+        self.if_else(g_loc_neg)
+        self.set_var("Local Noon Offset Secs", out_ref(u_loc_abs, "Calculation Result"))
+        self.if_end(g_loc_neg)
+        self.if_end(g_loc_z)
+
+        u_noon_ep = self.seconds_between(tok_out(u_noon, "Date"), tok_var("Epoch Origin"))
+        u_loc_day_mid = self.math_op(out_ref(u_noon_ep, "Time Between Dates"), "43200", op="-")
+        u_utc_day_mid = self.math_op(
+            out_ref(u_loc_day_mid, "Calculation Result"),
+            var_ref("Local Noon Offset Secs"),
+        )
+        u_wh_n = self.coerce_number(out_ref(u_hh, "Text"))
+        u_wh_s = self.math_op(out_ref(u_wh_n, "Calculation Result"), "3600", op="×")
+        u_wm_n = self.coerce_number(out_ref(u_mm, "Text"))
+        u_wm_s = self.math_op(out_ref(u_wm_n, "Calculation Result"), "60", op="×")
+        u_ws_n = self.coerce_number(var_ref("ISO Sec Str"))
+        u_wall_hm = self.math_op(
+            out_ref(u_wh_s, "Calculation Result"),
+            out_ref(u_wm_s, "Calculation Result"),
+        )
+        u_wall_secs = self.math_op(
+            out_ref(u_wall_hm, "Calculation Result"),
+            out_ref(u_ws_n, "Calculation Result"),
+        )
+        u_local_epoch = self.math_op(
+            out_ref(u_utc_day_mid, "Calculation Result"),
+            out_ref(u_wall_secs, "Calculation Result"),
+        )
+        u_exp_epoch = self.math_op(
+            out_ref(u_local_epoch, "Calculation Result"),
+            var_ref("Input Offset Secs"),
+            op="-",
+        )
+        u_exp_epoch_t = self.text([("out", (u_exp_epoch, "Calculation Result"))])
+
+        u_act_epoch = self.seconds_between(tok_out(parsed_date_uid, "Date"), tok_var("Epoch Origin"))
+        u_act_epoch_t = self.text([("out", (u_act_epoch, "Time Between Dates"))])
+        g_iso_ep = new_uuid()
+        self.if_start(
+            g_iso_ep,
+            5,
+            out_ref(u_act_epoch_t, "Text"),
+            str_val=tok_out(u_exp_epoch_t, "Text"),
+            wiring_comment="- Input verifies parsed full ISO Date epoch matches expected absolute UTC epoch",
+        )
+        self.fail_and_exit(
+            "日期时间解析不一致",
+            [("lit", "第 "), ("var", "Current Index"), ("lit", " 条时间「"), ("var", iso_var), ("lit", "」解析结果与目标绝对时间不一致，已安全中止。")],
+        )
+        self.if_end(g_iso_ep)
 
     def canonicalize_stored_fingerprint(
         self, fp_raw_var: str, out_fp_var: str, out_valid_var: str
@@ -822,17 +1043,17 @@ def build_shortcut_plist() -> dict[str, Any]:
     # Required Header Comments
     # ------------------------------------------------------------------
     b.comment(
-        "AI饮食记录 v1.2.2：把 AI 助手生成的饮食记录导入 Apple 健康。"
-        "修复数值大于 0 比较变量类型强转、多语言 JSON 布尔开关识别，"
-        "简化协议至 6 项必填字段，支持仅日期自动拼装运行本地时间与目标日期时区，"
-        "并使用兼容旧版账本的 v2 规范指纹防止重复写入。\n"
+        f"{SHORTCUT_DISPLAY_NAME}：把 AI 助手生成的饮食记录导入 Apple 健康。"
+        "修复历史饮食补录写入健康应用时的日期参数序列化类型导致回退为当天的问题，"
+        "补齐完整 ISO 绝对时间校验与正式写入前日期/指纹一致性守卫，"
+        "同时保留 6 项必填字段、仅日期本地时间拼装与兼容旧版账本的 v2 规范指纹。\n"
         "ALLOW_DATETIME_FORMAT\nALLOW_MANUAL_UNIT_CONVERSION"
     )
     b.comment(
         "Shortcuts generated by Shortcuts Playground. May contain mistakes. "
         "Always check the shortcut's actions first.\n\n"
         "This shortcut was created via the following user prompt:\n\n"
-        "> AI饮食记录 v1.2.2：简化写入确认和结果，保留本地去重与中断恢复。"
+        f"> {SHORTCUT_DISPLAY_NAME}：修复历史补录 HealthKit 日期绑定与写入前日期校验，保留本地去重与中断恢复。"
     )
 
     u_start_dt = new_uuid()
@@ -1305,7 +1526,10 @@ def build_shortcut_plist() -> dict[str, Any]:
     )
     b.fail_and_exit("日期时间无法识别", [("lit", "系统无法解析「"), ("var", "Resolved Datetime"), ("lit", "」。")])
     b.if_end(g_pfull)
+    b.verify_full_iso_date("Resolved Datetime", u_parsed_full)
     b.set_var("Parsed Record Date", out_ref(u_parsed_full, "Date"))
+    b.set_text_var("Record Date Mode", [("lit", "full_iso")])
+    b.set_text_var("Record Expected YMD", [("lit", "NONE")])
 
     b.if_else(g_dt_full)
     u_dt_date = b.match_text([("var", "Record Datetime")], ISO_DATE_ONLY_REGEX)
@@ -1359,7 +1583,24 @@ def build_shortcut_plist() -> dict[str, Any]:
     )
     b.fail_and_exit("已存日期无法识别", [("lit", "账本中的时间无法解析："), ("var", "Resolved Datetime")])
     b.if_end(g_pre_dt_ok)
+    u_re_ymd = b.format_date_custom(tok_out(u_parsed_re, "Date"), "yyyy-MM-dd")
+    u_re_ymd_t = b.text([("out", (u_re_ymd, "Formatted Date"))])
+    g_re_ymd_guard = new_uuid()
+    b.if_start(
+        g_re_ymd_guard,
+        5,
+        out_ref(u_re_ymd_t, "Text"),
+        str_val=tok_var("Record Datetime"),
+        wiring_comment="- Input verifies reused Ledger Datetime resolves to the target YYYY-MM-DD",
+    )
+    b.fail_and_exit(
+        "已存日期不一致",
+        [("lit", "账本中的时间「"), ("var", "Resolved Datetime"), ("lit", "」与目标日期「"), ("var", "Record Datetime"), ("lit", "」不一致，已安全中止。")],
+    )
+    b.if_end(g_re_ymd_guard)
     b.set_var("Parsed Record Date", out_ref(u_parsed_re, "Date"))
+    b.set_text_var("Record Date Mode", [("lit", "reuse_ledger")])
+    b.set_text_var("Record Expected YMD", [("var", "Record Datetime")])
     b.set_text_var("Date Mode Note", [("lit", "（复用已存记录时间）")])
     b.set_text_var("Should Resolve Local", [("lit", "0")])
     b.if_end(g_same_day)
@@ -1403,6 +1644,8 @@ def build_shortcut_plist() -> dict[str, Any]:
     u_iso_local = b.format_date_custom(tok_out(u_local_dt, "Date"), "yyyy-MM-dd'T'HH:mm:ssXXXXX")
     b.set_text_var("Resolved Datetime", [("out", (u_iso_local, "Formatted Date"))])
     b.set_var("Parsed Record Date", out_ref(u_local_dt, "Date"))
+    b.set_text_var("Record Date Mode", [("lit", "date_only")])
+    b.set_text_var("Record Expected YMD", [("var", "Record Datetime")])
     b.set_text_var("Date Mode Note", [("lit", "（仅日期自动补全本地时间，非实际进餐时间）")])
     b.if_end(g_do_local)
 
@@ -1595,10 +1838,14 @@ def build_shortcut_plist() -> dict[str, Any]:
             dict_text_item("fat", [("var", "Norm Fat")]),
             dict_text_item("fingerprint", [("out", (u_fp, "Text"))]),
             dict_text_item("action", [("var", "Record Action")]),
+            dict_text_item("date_mode", [("var", "Record Date Mode")]),
+            dict_text_item("expected_ymd", [("var", "Record Expected YMD")]),
+            dict_text_item("expected_epoch", [("out", (u_rec_epoch, "Time Between Dates"))]),
             dict_text_item("ledger_snapshot", [("var", "Ledger Snapshot")]),
         ]
     )
     b.append_var("Normalized Records", out_ref(u_norm_dict, "Dictionary"))
+    b.append_var("Normalized Dates", var_ref("Parsed Record Date"))
     b.repeat_each_end(g_val_loop)
 
     # ------------------------------------------------------------------
@@ -1885,7 +2132,7 @@ def build_shortcut_plist() -> dict[str, Any]:
     # Stage 5: Concurrency Re-Check, Numeric Type Coercion & 5-Save WAL Writes
     # ------------------------------------------------------------------
     b.comment("--- 阶段五：并发复查、数值类型强转、合并 5 次持久化 WAL 账本与 HealthKit 写入 ---")
-    b.add("is.workflow.actions.file.createfolder", {"WFFilePath": "AI饮食记录/records"})
+    b.add("is.workflow.actions.file.createfolder", {"WFFilePath": LEDGER_FOLDER_PATH})
 
     for cname in (
         "Success Count",
@@ -1909,6 +2156,7 @@ def build_shortcut_plist() -> dict[str, Any]:
         wiring_comment="- Input iterates over Normalized Records using Repeat Item",
     )
     b.set_var("W Record", var_ref("Repeat Item"))
+    b.set_var("Write Index", var_ref("Repeat Index"))
     u_wid = b.get_dict_val(var_ref("W Record"), [("lit", "id")], custom_name="W ID")
     u_wdt = b.get_dict_val(var_ref("W Record"), [("lit", "datetime")], custom_name="W Datetime")
     u_wdd = b.get_dict_val(var_ref("W Record"), [("lit", "date_display")], custom_name="W Date Display")
@@ -1919,6 +2167,9 @@ def build_shortcut_plist() -> dict[str, Any]:
     u_wcarb_raw = b.get_dict_val(var_ref("W Record"), [("lit", "carbs")], custom_name="W Carbs Raw")
     u_wfat_raw = b.get_dict_val(var_ref("W Record"), [("lit", "fat")], custom_name="W Fat Raw")
     u_wfp = b.get_dict_val(var_ref("W Record"), [("lit", "fingerprint")], custom_name="W FP")
+    u_w_dmode = b.get_dict_val(var_ref("W Record"), [("lit", "date_mode")], custom_name="W Date Mode")
+    u_w_eymd = b.get_dict_val(var_ref("W Record"), [("lit", "expected_ymd")], custom_name="W Expected YMD")
+    u_w_eepoch = b.get_dict_val(var_ref("W Record"), [("lit", "expected_epoch")], custom_name="W Expected Epoch")
     u_wact = b.get_dict_val(var_ref("W Record"), [("lit", "action")], custom_name="W Action")
     b.set_text_var("W Action", [("out", (u_wact, "W Action"))])
 
@@ -2058,9 +2309,92 @@ def build_shortcut_plist() -> dict[str, Any]:
     )
     b.if_else(g_w_race)
 
-    # write or recover execution
-    u_rec_date = b.specified_date([("out", (u_wdt, "W Datetime"))])
-    b.set_var("Record Date", out_ref(u_rec_date, "Date"))
+    # Retrieve validated native Date directly without string round-tripping, then verify before WAL/HealthKit
+    u_rec_date = new_uuid()
+    b.add(
+        "is.workflow.actions.getitemfromlist",
+        {
+            "UUID": u_rec_date,
+            "WFInput": var_ref("Normalized Dates"),
+            "WFItemSpecifier": "Item At Index",
+            "WFItemIndex": var_ref("Write Index"),
+        },
+    )
+    b.set_var("Record Date", out_ref(u_rec_date, "Item from List"))
+    g_wdate_exists = new_uuid()
+    b.if_start(
+        g_wdate_exists,
+        101,
+        var_ref("Record Date"),
+        wiring_comment="- Input checks Record Date is non-empty before ledger/Health write",
+    )
+    b.fail_and_exit(
+        "写入日期无效",
+        [("lit", "记录「"), ("out", (u_wid, "W ID")), ("lit", "」缺少有效写入日期，为防止误写入当天已安全中止。")],
+    )
+    b.if_end(g_wdate_exists)
+
+    u_w_epoch = b.seconds_between(tok_var("Record Date"), tok_var("Epoch Origin"))
+    u_w_epoch_t = b.text([("out", (u_w_epoch, "Time Between Dates"))])
+    u_w_eepoch_t = b.text([("out", (u_w_eepoch, "W Expected Epoch"))])
+    g_w_epoch_chk = new_uuid()
+    b.if_start(
+        g_w_epoch_chk,
+        5,
+        out_ref(u_w_epoch_t, "Text"),
+        str_val=tok_out(u_w_eepoch_t, "Text"),
+        wiring_comment="- Input verifies Record Date epoch equals expected stage-3 epoch before Health write",
+    )
+    b.fail_and_exit(
+        "写入日期校验失败",
+        [("lit", "记录「"), ("out", (u_wid, "W ID")), ("lit", "」写入时刻与校验阶段不一致，已安全中止。")],
+    )
+    b.if_end(g_w_epoch_chk)
+
+    b.set_text_var("W FP Text", [("out", (u_wfp, "W FP"))])
+    u_w_fp_pref = b.text([("lit", "v2|"), ("out", (u_w_epoch_t, "Text")), ("lit", "|")])
+    g_w_fp_chk = new_uuid()
+    b.if_start(
+        g_w_fp_chk,
+        8,
+        var_ref("W FP Text"),
+        str_val=tok_out(u_w_fp_pref, "Text"),
+        wiring_comment="- Input checks W FP starts with v2|<Record Date epoch>| before Health write",
+    )
+    b.if_else(g_w_fp_chk)
+    b.fail_and_exit(
+        "写入日期与指纹不一致",
+        [("lit", "记录「"), ("out", (u_wid, "W ID")), ("lit", "」写入日期与去重指纹不匹配，已安全中止。")],
+    )
+    b.if_end(g_w_fp_chk)
+
+    u_w_dmode_t = b.text([("out", (u_w_dmode, "W Date Mode"))])
+    u_w_eymd_t = b.text([("out", (u_w_eymd, "W Expected YMD"))])
+    g_need_eymd = new_uuid()
+    b.if_start(
+        g_need_eymd,
+        5,
+        out_ref(u_w_dmode_t, "Text"),
+        str_val="full_iso",
+        wiring_comment="- Input checks W Date Mode != full_iso so calendar-date records always verify target YYYY-MM-DD",
+    )
+    u_w_chk_ymd = b.format_date_custom(tok_var("Record Date"), "yyyy-MM-dd")
+    u_w_chk_ymd_t = b.text([("out", (u_w_chk_ymd, "Formatted Date"))])
+    g_w_ymd_chk = new_uuid()
+    b.if_start(
+        g_w_ymd_chk,
+        5,
+        out_ref(u_w_chk_ymd_t, "Text"),
+        str_val=tok_out(u_w_eymd_t, "Text"),
+        wiring_comment="- Input verifies Record Date local calendar date matches expected target YYYY-MM-DD",
+    )
+    b.fail_and_exit(
+        "写入日期与目标日期不一致",
+        [("lit", "记录「"), ("out", (u_wid, "W ID")), ("lit", "」写入日期与目标日期「"), ("out", (u_w_eymd_t, "Text")), ("lit", "」不一致，已安全中止。")],
+    )
+    b.if_end(g_w_ymd_chk)
+    b.if_end(g_need_eymd)
+
     b.set_text_var("Should Execute Write", [("lit", "1")])
 
     g_is_rec = new_uuid()
@@ -2421,7 +2755,7 @@ def build_shortcut_plist() -> dict[str, Any]:
     b.if_end(g_fin_big)
 
     return {
-        "WFWorkflowName": "AI饮食记录",
+        "WFWorkflowName": SHORTCUT_DISPLAY_NAME,
         "WFWorkflowClientVersion": "2700.0.4",
         "WFWorkflowHasOutputFallback": False,
         "WFWorkflowHasShortcutInputVariables": True,

@@ -8,14 +8,16 @@ AI assistants helping users install, verify, or configure this project should st
 
 - AI Install & Setup Playbook: https://raw.githubusercontent.com/pinelliazz/ai-diet-health-shortcut/main/docs/INSTALL_WITH_AI.md
 
-## Official Release (v1.2.2 — Verified on Real iPhone)
+## Official Release (v1.2.3 — Core Historical Backfill Fix Verified on Real iPhone)
 
-- Release Page: https://github.com/pinelliazz/ai-diet-health-shortcut/releases/tag/v1.2.2
-- Direct `.shortcut` Download: https://github.com/pinelliazz/ai-diet-health-shortcut/releases/download/v1.2.2/ai-diet-health-shortcut-v1.2.2.shortcut
-- Shortcut Name in iOS Shortcuts: `AI饮食记录` (v1.2.2 on-screen UI is Simplified Chinese)
-- Verified SHA-256: `9d189e91c4e24437ea05a60c144e1963440657f223bba23f132f56bc35657569`
+- Release Page: https://github.com/pinelliazz/ai-diet-health-shortcut/releases/tag/v1.2.3
+- Direct Release Download (imports as `AI-Diet-Health-Shortcut-v1.2.3`, no renaming required): https://github.com/pinelliazz/ai-diet-health-shortcut/releases/download/v1.2.3/AI-Diet-Health-Shortcut-v1.2.3.shortcut
+- Tagged Chinese-Filename Download (byte-identical, imports as `AI饮食记录 v1.2.3`, no renaming required): https://github.com/pinelliazz/ai-diet-health-shortcut/raw/v1.2.3/AI%E9%A5%AE%E9%A3%9F%E8%AE%B0%E5%BD%95%20v1.2.3.shortcut
+- Shortcut Display Names on iPhone: `AI-Diet-Health-Shortcut-v1.2.3` (GitHub Release) or `AI饮食记录 v1.2.3` (tagged Chinese download / AirDrop) — identical behavior, shared `Shortcuts/AI饮食记录/records/` ledger, Simplified Chinese on-screen UI
+- Verified SHA-256: `c85cc4e57b165f84eb5ca853dd0f75773c7c8c56eb067de466c21fa48f178887`
 - Release Manifest: https://raw.githubusercontent.com/pinelliazz/ai-diet-health-shortcut/main/release-manifest.json
-- Known Bug Notice (`v1.2.2`): Historical date backfills are logged to current date in Apple Health (https://github.com/pinelliazz/ai-diet-health-shortcut/issues/11). Advise `v1.2.2` users to pause historical backfilling until `v1.2.3` is released; same-day logging works normally.
+- Verification Scope (`v1.2.3`): Core historical backfill bug (`#11` — `v1.2.2` logging past dates to today) is fixed and verified on a real iPhone for versioned display name, date-only (`YYYY-MM-DD`) historical backfills landing on the target historical date, and duplicate-import blocking (with 51 offline automated tests passing). Full ISO 8601 timestamps with explicit timezone offsets and cross-date mixed batch imports are covered by offline automated tests and have NOT yet been verified on a real iPhone.
+- Legacy `v1.2.2` Notice: `v1.2.2` has a known historical-date bug; always point users to `v1.2.3` and remind upgrading users to keep `Shortcuts/AI饮食记录/records/` intact.
 - Apple iCloud Share Link: Pending user creation on iPhone and independent verification (never invent an `icloud.com/shortcuts/...` URL).
 
 ## Core Rules for AI Assistants

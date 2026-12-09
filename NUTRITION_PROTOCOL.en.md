@@ -58,12 +58,16 @@ Both flags default to off. Omit them in everyday logging.
 
 ## Import Methods
 
-- Copy the complete JSON from any source and run「**AI饮食记录**」in the Apple Shortcuts app on iPhone.
-- If「AI饮食记录」appears in the iOS Share Sheet, you can share selected JSON text directly to it; Share Sheet / URL input takes priority over the Clipboard.
-- For URL Scheme launches in compatible browsers or apps, minify the JSON onto one line and UTF-8 URL-encode the entire `text` parameter value (for example with `encodeURIComponent`, encoding `+` in timezone offsets as `%2B` and spaces as `%20`):
+- Copy the complete JSON from any source and run the current version of the Shortcut on iPhone (direct downloads from GitHub Releases import by default as **AI-Diet-Health-Shortcut-v1.2.3**, while Mac AirDrop or Chinese-filename tagged downloads import as **AI饮食记录 v1.2.3** — both run identically with zero manual renaming needed and share `Shortcuts/AI饮食记录/records/`).
+- If the Shortcut appears in the iOS Share Sheet, you can share selected JSON text directly to it; Share Sheet / URL input takes priority over the Clipboard.
+- For URL Scheme launches in compatible browsers or apps, `name=` must match the exact Shortcut display name on your iPhone. Minify the JSON onto one line and UTF-8 URL-encode the entire `text` parameter value (for example with `encodeURIComponent`, encoding `+` in timezone offsets as `%2B` and spaces as `%20`):
 
 ```text
-shortcuts://run-shortcut?name=AI%E9%A5%AE%E9%A3%9F%E8%AE%B0%E5%BD%95&input=text&text=<URL_ENCODED_JSON>
+# 1) Imported from GitHub Release asset (display name: AI-Diet-Health-Shortcut-v1.2.3):
+shortcuts://run-shortcut?name=AI-Diet-Health-Shortcut-v1.2.3&input=text&text=<URL_ENCODED_JSON>
+
+# 2) Imported with Chinese filename via AirDrop / tagged raw download (display name: AI饮食记录 v1.2.3):
+shortcuts://run-shortcut?name=AI%E9%A5%AE%E9%A3%9F%E8%AE%B0%E5%BD%95%20v1.2.3&input=text&text=<URL_ENCODED_JSON>
 ```
 
 ## Deduplication, Recovery & Manual Corrections

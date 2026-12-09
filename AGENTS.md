@@ -29,7 +29,7 @@
    plutil -lint source/AI饮食记录.xml
    ```
 3. 使用 Shortcuts Playground 校验器（`--target-macos 27 --target-platform ios`）。参考表对 `Dietary Calories` 和 `Total Fat` 有已记录的标签差异。其余结构、接线、注释或参数错误需在签名前修复。
-4. 使用 macOS 原生 `shortcuts` CLI（如 Shortcuts Playground 的 `sign_shortcut.sh`）将原始 XML 签名输出到根目录 `AI饮食记录.shortcut`（带时间戳的中间 XML 归档存放于被 `.gitignore` 忽略的 `archive/` 目录，不要提交进 Git）。
+4. 使用 macOS 原生 `shortcuts` CLI（如 Shortcuts Playground 的 `sign_shortcut.sh`）将原始 XML 签名输出到根目录 `AI饮食记录 v<version>.shortcut`（例如 `AI饮食记录 v1.2.3.shortcut`；带时间戳的中间 XML 归档存放于被 `.gitignore` 忽略的 `archive/` 目录，不要提交进 Git）。
 
 ---
 
@@ -64,7 +64,7 @@
    - 私人开发仓库仅作日常开发与保留完整迭代历史之用，**严禁将私人仓库直接推送或挂载至公开 GitHub remote**。
    - 公开仓库只维护面向外部发布的干净提交历史与版本标签，不得同步私人实验分支、本地账本或归档备份目录。
 2. **基于白名单的文件快照同步与公开资产保护**：
-   - 发版前，在独立公开仓库检出中仅从已验收的私人稳定快照按**允许清单**同步核心发布文件（`source/`、`AI饮食记录.shortcut`、`tests/`、`release-manifest.json`、`CHANGELOG.md`、`KNOWN_LIMITATIONS_AND_CHECKLIST.md`、`PROJECT_INSTRUCTIONS.md`、`NUTRITION_PROTOCOL.md`）；
+   - 发版前，在独立公开仓库检出中仅从已验收的私人稳定快照按**允许清单**同步核心发布文件（`source/`、`AI饮食记录 v<version>.shortcut`、`tests/`、`release-manifest.json`、`CHANGELOG.md`、`KNOWN_LIMITATIONS_AND_CHECKLIST.md`、`PROJECT_INSTRUCTIONS.md`、`NUTRITION_PROTOCOL.md`）；
    - **公开独有资产保护规则（强制）**：严禁直接用私人快照覆盖公开仓库独立维护的多语言文档、AI 引导文档与社区贡献内容，包括：`README.md`、`README.zh-CN.md`、`README.ja.md`、`README.de.md`、`README.fr.md`、`README.nb.md`、`NUTRITION_PROTOCOL.en.md`、`docs/instructions/`、`docs/INSTALL_WITH_AI.md`、`llms.txt`、`CONTRIBUTING.md` 以及已合并的社区 PR 改动；核心功能或协议变更时，必须在此基础上逐项人工核对并同步更新公开独有文档，而不是整文件覆盖。
    - 禁止覆盖或携带 `.gitignore` 之外的缓存、临时文件、本地目录备份或任何测试账本。
 3. **发版前四项强制门禁**：

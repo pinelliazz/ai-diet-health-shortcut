@@ -56,12 +56,16 @@
 
 ## 导入方式
 
-- 从任何来源复制完整 JSON，再在 iPhone 的「快捷指令」App 中运行「AI饮食记录」。
-- 如系统分享面板提供「AI饮食记录」，可以将选中的 JSON 文本直接分享给它。通过外部传入的文本优先于剪贴板。
-- 需要 URL Scheme 时，用支持自定义协议的客户端打开下列形式的链接。将 JSON 压缩为单行，并按 UTF-8 对整个参数值编码，例如采用 `encodeURIComponent`。时间偏移中的 `+` 需编码为 `%2B`，空格用 `%20`。
+- 从任何来源复制完整 JSON，再在 iPhone 的「快捷指令」App 中运行当前版本快捷指令（GitHub Release 英文安装包默认导入名称为「**AI-Diet-Health-Shortcut-v1.2.3**」，仓库/标签中文直链或 Mac 隔空投送安装包导入名称为「**AI饮食记录 v1.2.3**」，两者功能一致且无需手动重命名）。
+- 如系统分享面板提供当前版本快捷指令，可以将选中的 JSON 文本直接分享给它。通过外部传入的文本优先于剪贴板。
+- 需要 URL Scheme 时，用支持自定义协议的客户端打开下列形式的链接（`name=` 参数必须与你 iPhone 上实际导入显示的快捷指令名称完全一致；将 JSON 压缩为单行，并按 UTF-8 对整个参数值编码，例如采用 `encodeURIComponent`，时间偏移中的 `+` 编码为 `%2B`，空格用 `%20`）：
 
 ```text
-shortcuts://run-shortcut?name=AI%E9%A5%AE%E9%A3%9F%E8%AE%B0%E5%BD%95&input=text&text=<URL_ENCODED_JSON>
+# 1) 若通过 GitHub Release 英文资产下载导入（显示名称 AI-Diet-Health-Shortcut-v1.2.3）：
+shortcuts://run-shortcut?name=AI-Diet-Health-Shortcut-v1.2.3&input=text&text=<URL_ENCODED_JSON>
+
+# 2) 若通过中文文件名下载或 Mac 隔空投送导入（显示名称 AI饮食记录 v1.2.3）：
+shortcuts://run-shortcut?name=AI%E9%A5%AE%E9%A3%9F%E8%AE%B0%E5%BD%95%20v1.2.3&input=text&text=<URL_ENCODED_JSON>
 ```
 
 ## 去重、恢复和更正
